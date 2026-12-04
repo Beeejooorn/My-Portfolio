@@ -67,8 +67,7 @@ body.flat #back{opacity:1;pointer-events:auto}
 
 /* ===== the Windows 11 desktop that lives on the LOQ screen (1440 x 810 css px, 16:9) ===== */
 .ui{position:relative;overflow:hidden;color:#fff;font:15px/1.45 "Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;user-select:none;
-  background:radial-gradient(26% 36% at 64% 54%,rgba(179,207,229,.30),transparent 70%),radial-gradient(44% 60% at 62% 56%,rgba(74,127,167,.45),transparent 72%),radial-gradient(80% 95% at 70% 60%,rgba(26,61,99,.75),transparent 78%),radial-gradient(50% 60% at 0% 100%,rgba(74,127,167,.25),transparent 70%),linear-gradient(160deg,#0f2440,#0A1931 55%,#06101f)}
-.ui .bloom{position:absolute;left:50%;top:22%;width:560px;height:460px;opacity:.5;pointer-events:none}
+  background:#F6FAFD url(img/wallpaper.webp) 0 14%/cover no-repeat}
 .ui .icons{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:4px}
 .ui .dico{width:94px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid transparent;border-radius:4px;background:none;color:#fff;font:13px/1.25 "Segoe UI",Inter,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.9);cursor:default}
 .ui .dico:hover{background:rgba(255,255,255,.1)}
@@ -76,9 +75,9 @@ body.flat #back{opacity:1;pointer-events:auto}
 .ui .dico svg{width:58px;height:58px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
 .ui .dico span{max-width:100%;overflow-wrap:anywhere;text-align:center}
 .ui .hello{position:absolute;right:96px;top:118px;text-align:right;max-width:640px;pointer-events:none}
-.ui .hello small{font:600 13px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#B3CFE5}
-.ui .hello h1{font:600 80px/1 "Inter Tight",sans-serif;letter-spacing:-.035em;margin:16px 0 18px}
-.ui .hello p{font-size:19px;color:#b8cadb;margin:0}
+.ui .hello small{font:600 13px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#4A7FA7}
+.ui .hello h1{font:600 80px/1 "Inter Tight",sans-serif;letter-spacing:-.035em;margin:16px 0 18px;color:#0A1931}
+.ui .hello p{font-size:19px;color:#1A3D63;margin:0}
 /* taskbar */
 .ui .tb{position:absolute;left:0;right:0;bottom:0;height:48px;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(10,25,49,.86);backdrop-filter:blur(30px) saturate(1.4);border-top:1px solid rgba(255,255,255,.07)}
 .ui .tb .mid{display:flex;align-items:center;gap:3px}
@@ -223,9 +222,9 @@ body.flat #back{opacity:1;pointer-events:auto}
 #ui{width:1440px;height:810px}
 #flat{position:fixed;inset:0;z-index:15;display:none}
 body.flat #flat{display:block}body.flat #back{z-index:70}
-#flat .hello{left:20px;right:20px;top:auto;bottom:80px;text-align:left}#flat .hello h1{font-size:42px}#flat .hello p{font-size:15px}
+#flat .hello{left:20px;right:20px;top:auto;bottom:80px;text-align:left}#flat .hello h1{font-size:42px}#flat .hello p{font-size:15px;color:#cfdbe7}#flat .hello h1{color:#fff}#flat .hello small{color:#B3CFE5}#flat .hello{text-shadow:0 1px 8px rgba(10,25,49,.6)}
 #flat .icons{top:70px}#flat .dico{width:84px}#flat .dico svg{width:50px;height:50px}
-#flat .srch,#flat .tray .ic{display:none}#flat .bloom{display:none}
+#flat .srch,#flat .tray .ic{display:none}
 #flat .win{width:calc(100% - 16px);max-height:calc(100% - 120px);top:calc(50% - 10px)}#flat .wb{padding:18px}#flat .wb h3{font-size:26px}#flat .cards{grid-template-columns:1fr}
 #flat .startm{width:calc(100% - 16px)}#flat .startm .grid{grid-template-columns:repeat(4,1fr)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -279,8 +278,6 @@ const SV={
  up:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 14l5-5 5 5"/></svg>`,
  power:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v8M7 6.3a7.5 7.5 0 1 0 10 0"/></svg>`
 };
-const BLOOM=`<svg class="bloom" viewBox="0 0 400 330" aria-hidden="true"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B3CFE5" stop-opacity=".9"/><stop offset="1" stop-color="#1A3D63" stop-opacity="0"/></linearGradient></defs>
- <g fill="url(#bl)"><path d="M200 300C120 250 90 150 140 40c40 70 70 160 60 260z"/><path d="M200 300c80-50 110-150 60-260-40 70-70 160-60 260z" opacity=".8"/><path d="M200 300C110 290 30 230 10 120c80 20 150 90 190 180z" opacity=".55"/><path d="M200 300c90-10 170-70 190-180-80 20-150 90-190 180z" opacity=".45"/></g></svg>`;
 /* ---------- desktop content (carried over from the previous React portfolio) ---------- */
 const ME={name:'Bjorn Tanamal',email:'bjorntanamalgrtr@gmail.com',location:'Valencia City, Bukidnon, Philippines',cv:'Bjorn_Tanamal_CV.pdf',
   social:[['GitHub','https://github.com/Beeejooorn'],['LinkedIn','https://www.linkedin.com/in/bjorn-tanamal/'],['Instagram','https://www.instagram.com/beejoorn.dev_web/']]};
@@ -504,7 +501,7 @@ const apps=[
 
 function buildUI(root){
   const isFlat=root.id==='flat';
-  root.innerHTML=`${BLOOM}
+  root.innerHTML=`
   <div class="icons">${apps.map(a=>`<button class="dico" data-dico="${a.id}">${ICON[a.id]}<span>${a.name}</span></button>`).join('')}</div>
   <div class="hello"><small>Frontend Developer</small><h1>Hi, I'm Bjorn.</h1><p>${isFlat?'Tap an icon to open it.':'Double-click an icon on the desktop to open it.'}</p></div>
   ${apps.map(a=>`<section class="win" data-win="${a.id}" aria-label="${a.name}"><div class="wh">${ICON[a.id].replace('<svg','<svg class="ai"')}<span class="ttl">${a.title||a.name}</span><div class="wc"><button data-min aria-label="Minimize">${SV.min}</button><button data-max aria-label="Maximize">${SV.max}</button><button class="x" data-close aria-label="Close">${SV.x}</button></div></div>

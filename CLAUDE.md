@@ -85,6 +85,7 @@ Assets:
 - `img/thumbs/<key>.webp`: 720×450 card thumbnails.
 - `img/profile.jpg`: round photo used in the Start menu.
 - `img/profile-full.webp`: full-length photo in About me (760 px wide).
+- `img/wallpaper.webp`: the laptop desktop wallpaper (Bjorn's navy wave art, 768×1536 portrait). On the wide laptop screen it is `cover`ed at `0 14%`, a horizontal slice with the navy waves on the left (behind the icons) and white on the right. So the desktop greeting (`.hello`) uses navy text there, while on phones (`#flat`) the whole image shows and the greeting, at the bottom-left on navy, stays white.
 - `img/og.jpg`: social preview image.
 - `favicon.ico` and `icons/`: the BT logo (also shown on the loading screen).
 - `Bjorn_Tanamal_CV.pdf`: the CV download.
