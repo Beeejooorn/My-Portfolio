@@ -1,16 +1,596 @@
-<!doctype html>
-<html lang="en" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Bjorn Tanamal is a Webflow and front-end developer building premium, responsive websites."
-    />
-    <title>Bjorn Tanamal | Web Developer</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bjorn Tanamal — Frontend Developer</title>
+<meta name="description" content="Bjorn Tanamal is a frontend developer and web designer from the Philippines building clean, responsive websites. Explore his work in an interactive 3D room.">
+<meta property="og:type" content="website"><meta property="og:title" content="Bjorn Tanamal — Frontend Developer">
+<meta property="og:description" content="Sign in to Bjorn's laptop: an interactive 3D portfolio of responsive websites and web apps.">
+<meta property="og:image" content="img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#030305"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, modern, late night at one desk
+   IDEA: a single lamp-lit desk floating in the dark; the laptop is the way in
+   PICTURE: real-time 3D diorama with baked tungsten light; the screen runs the live portfolio
+   COLOUR and TYPE: charcoal dark, warm tungsten glow, brushed silver, oak; Inter Tight + Inter
+   LAYOUT: start screen, then the scene full-bleed; click the laptop and the camera dives into a working desktop */
+:root{color-scheme:dark;--bg:#060607;--ink:#ece6dc;--mute:#9a9187;--warm:#f2b46d;--line:rgba(255,236,210,.12)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+#css,#gl,#fx{position:fixed;inset:0;width:100%;height:100%}
+#css{z-index:0}
+#gl{z-index:1;display:block;outline:none}
+#fx{z-index:2;pointer-events:none;display:none}
+body.inscreen #gl{pointer-events:none}
+body.hover #gl{cursor:pointer}
+
+/* Windows 11 style boot -> lock screen -> sign in (the visitor logs into Bjorn's LOQ) */
+#start{position:fixed;inset:0;z-index:20;background:#000;color:#fff;font:15px/1.4 "Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;overflow:hidden;transition:opacity .9s ease,visibility .9s;user-select:none}
+#start.gone{opacity:0;visibility:hidden}
+#start .wp{position:absolute;inset:-4%;background:#05060a url(tex/lock.jpg) center 62%/cover no-repeat;opacity:0;transform:scale(1.04);transition:opacity 1.1s ease,transform 1.6s cubic-bezier(.2,.8,.2,1),filter .55s ease}
+#start .wp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 45%,rgba(0,0,0,.25))}
+#start:not(.loading) .wp{opacity:1;transform:scale(1)}
+#start.signin .wp,#start.welcome .wp{filter:blur(26px) brightness(.62);transform:scale(1.08)}
+#start .boot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:0;transition:opacity .5s}
+#start:not(.loading) .boot{opacity:0;pointer-events:none}
+#start .mark{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font:600 22px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;background:linear-gradient(140deg,#e0a868,#7a4a26);box-shadow:0 0 60px rgba(224,168,104,.25);margin-bottom:64px}
+.wdots{position:relative;width:42px;height:42px}
+.wdots i{position:absolute;inset:0;animation:orbit 5.4s infinite;opacity:0}
+.wdots i::after{content:"";position:absolute;left:50%;top:0;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#fff}
+.wdots i:nth-child(2){animation-delay:.24s}.wdots i:nth-child(3){animation-delay:.48s}.wdots i:nth-child(4){animation-delay:.72s}.wdots i:nth-child(5){animation-delay:.96s}
+@keyframes orbit{0%{transform:rotate(225deg);opacity:1;animation-timing-function:ease-out}7%{transform:rotate(345deg);animation-timing-function:linear}30%{transform:rotate(455deg);animation-timing-function:ease-in-out}39%{transform:rotate(690deg);animation-timing-function:linear}70%{transform:rotate(815deg);opacity:1;animation-timing-function:ease-out}75%{transform:rotate(945deg);animation-timing-function:ease-out}76%{transform:rotate(945deg);opacity:0}100%{transform:rotate(945deg);opacity:0}}
+#start .bar{width:150px;height:2px;margin-top:34px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+#start .bar b{display:block;height:100%;width:0;background:#fff;transition:width .3s ease}
+#start .pct{margin-top:10px;font-size:12px;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+#start .lk{position:absolute;left:0;right:0;top:clamp(40px,11vh,120px);text-align:center;text-shadow:0 2px 20px rgba(0,0,0,.35);opacity:0;transform:translateY(14px);transition:opacity .6s ease .2s,transform .8s cubic-bezier(.2,.8,.2,1) .2s}
+#start.lock .lk{opacity:1;transform:none}
+#start.signin .lk,#start.welcome .lk{opacity:0;transform:translateY(-60px);transition:opacity .35s,transform .5s}
+#start .tm{font:600 clamp(76px,10.5vw,136px)/1 "Segoe UI Variable Display","Segoe UI",Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#start .dt{margin-top:12px;font-size:clamp(17px,1.7vw,22px);font-weight:500;color:rgba(255,255,255,.9)}
+#start .hint{position:absolute;left:50%;bottom:clamp(26px,7vh,64px);transform:translateX(-50%);font-size:13px;color:rgba(255,255,255,.72);opacity:0;transition:opacity .6s .9s;white-space:nowrap}
+#start.lock .hint{opacity:1;animation:breathe 2.6s ease-in-out 1.6s infinite}
+@keyframes breathe{50%{opacity:.45}}
+#start .sys{position:absolute;right:clamp(18px,2.4vw,32px);bottom:clamp(18px,3vh,30px);display:flex;gap:16px;opacity:0;transition:opacity .6s .4s}
+#start:not(.loading) .sys{opacity:.9}
+#start .sys svg{width:18px;height:18px}
+#start .si{position:absolute;left:50%;top:50%;transform:translate(-50%,-44%);display:flex;flex-direction:column;align-items:center;opacity:0;visibility:hidden;transition:opacity .45s ease .1s,transform .6s cubic-bezier(.2,.8,.2,1) .1s,visibility .45s}
+#start.signin .si,#start.welcome .si{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
+#start .av{width:clamp(112px,12vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:600 clamp(38px,4vw,50px) "Inter Tight",Inter,sans-serif;background:linear-gradient(140deg,#e7b077,#6e4120);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#start .av{overflow:hidden}#start .av img{width:100%;height:100%;object-fit:cover}
+#start .nm{margin-top:20px;font-size:clamp(24px,2.4vw,30px);font-weight:600}
+#start .rl{margin-top:4px;font-size:14px;color:rgba(255,255,255,.7)}
+#enter{margin-top:26px;min-width:132px;min-height:38px;padding:0 22px;border-radius:5px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.12);backdrop-filter:blur(10px);color:#fff;font:500 14px "Segoe UI",Inter,sans-serif;cursor:pointer;transition:background .15s,opacity .3s}
+#enter:hover{background:rgba(255,255,255,.2)}#enter:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#start .wel{margin-top:26px;height:38px;display:none;align-items:center;gap:14px;font-size:17px}
+#start.welcome #enter{display:none}#start.welcome .wel{display:flex}
+#start .wel .wdots{width:26px;height:26px}#start .wel .wdots i::after{width:3.5px;height:3.5px;margin-left:-1.75px}
+@keyframes blink{50%{opacity:0}}
+#begin{position:fixed;z-index:10;left:50%;bottom:clamp(22px,7vh,60px);transform:translateX(-50%);padding:8px 14px;border-radius:8px;background:rgba(14,12,10,.78);border:1px solid rgba(255,236,210,.12);
+  font:400 13px "IBM Plex Mono",monospace;color:#ece6dc;opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+#begin.on{opacity:1}
+#begin .cur{display:inline-block;width:7px;height:13px;background:#f2b46d;vertical-align:-2px;margin-left:3px;animation:blink 1s steps(1) infinite}
+
+/* hud: name, title, live clock + sound, typed in like Henry's */
+.hud{position:fixed;z-index:10;left:clamp(16px,2.6vw,34px);top:clamp(16px,2.6vw,34px);display:flex;flex-direction:column;gap:6px;transition:opacity .5s}
+body.inscreen .hud{opacity:0;pointer-events:none}
+.hud #lite.day{border-color:rgba(242,180,109,.7);color:#f2b46d}
+.hud .row2{display:flex;gap:6px}
+.hud span,.hud button{display:inline-block;align-self:flex-start;padding:5px 11px;border-radius:7px;background:rgba(14,12,10,.8);border:1px solid rgba(255,236,210,.12);font:400 13px "IBM Plex Mono",monospace;color:#ece6dc;min-height:30px}
+.hud span:empty{display:none}
+.hud .c{font-variant-numeric:tabular-nums}
+.hud button{cursor:pointer;padding:0 9px;display:grid;place-items:center;opacity:0;transition:opacity .4s}
+.hud button.on{opacity:1}
+.hud button svg{width:15px;height:15px}
+.hud button:hover,.hud button:focus-visible{border-color:#f2b46d;outline:none}
+#back{position:fixed;z-index:10;right:clamp(16px,2.4vw,30px);top:clamp(16px,2.4vw,30px);min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(16,14,12,.62);backdrop-filter:blur(10px);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s}
+body.flat #back{opacity:1;pointer-events:auto}
+#back:hover,#back:focus-visible{border-color:var(--warm);outline:none}
+
+/* ===== the Windows 11 desktop that lives on the LOQ screen (1440 x 810 css px, 16:9) ===== */
+.ui{position:relative;overflow:hidden;color:#fff;font:15px/1.45 "Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;user-select:none;
+  background:radial-gradient(26% 36% at 64% 54%,rgba(255,206,140,.42),transparent 70%),radial-gradient(44% 60% at 62% 56%,rgba(214,128,58,.42),transparent 72%),radial-gradient(80% 95% at 70% 60%,rgba(96,46,22,.55),transparent 78%),radial-gradient(50% 60% at 0% 100%,rgba(40,54,74,.35),transparent 70%),linear-gradient(160deg,#121015,#060609)}
+.ui .bloom{position:absolute;left:50%;top:22%;width:560px;height:460px;opacity:.5;pointer-events:none}
+.ui .icons{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:4px}
+.ui .dico{width:94px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid transparent;border-radius:4px;background:none;color:#fff;font:13px/1.25 "Segoe UI",Inter,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.9);cursor:default}
+.ui .dico:hover{background:rgba(255,255,255,.1)}
+.ui .dico.sel{background:rgba(120,170,230,.28);border-color:rgba(150,190,240,.45)}
+.ui .dico svg{width:58px;height:58px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+.ui .hello{position:absolute;right:96px;top:118px;text-align:right;max-width:640px;pointer-events:none}
+.ui .hello small{font:600 13px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e3b07a}
+.ui .hello h1{font:600 80px/1 "Inter Tight",sans-serif;letter-spacing:-.035em;margin:16px 0 18px}
+.ui .hello p{font-size:19px;color:#c9bfb2;margin:0}
+/* taskbar */
+.ui .tb{position:absolute;left:0;right:0;bottom:0;height:48px;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(26,26,28,.84);backdrop-filter:blur(30px) saturate(1.4);border-top:1px solid rgba(255,255,255,.07)}
+.ui .tb .mid{display:flex;align-items:center;gap:3px}
+.ui .tbb{width:40px;height:40px;border-radius:4px;display:grid;place-items:center;background:none;border:0;position:relative;cursor:default;padding:0}
+.ui .tbb:hover{background:rgba(255,255,255,.08)}
+.ui .tbb svg{width:24px;height:24px}
+.ui .tbb.run::after{content:"";position:absolute;bottom:2px;left:50%;width:6px;height:3px;border-radius:2px;background:#9b9b9b;transform:translateX(-50%);transition:width .2s}
+.ui .tbb.run.act::after{width:16px;background:#60cdff}
+.ui .srch{height:32px;width:210px;border-radius:999px;margin:0 4px;display:flex;align-items:center;gap:9px;padding:0 13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.06);color:#b4b4b4;font-size:13px}
+.ui .srch svg{width:15px;height:15px}
+.ui .tray{position:absolute;right:8px;top:0;bottom:0;display:flex;align-items:center;gap:2px;font-size:12px}
+.ui .tray .ic{display:flex;align-items:center;gap:11px;height:40px;padding:0 10px;border-radius:4px}
+.ui .tray .ic:hover,.ui .tray .clk:hover{background:rgba(255,255,255,.08)}
+.ui .tray svg{width:16px;height:16px}
+.ui .tray .clk{height:40px;padding:0 10px;border-radius:4px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;line-height:1.35;font-variant-numeric:tabular-nums}
+/* start menu */
+.ui .startm{position:absolute;left:50%;bottom:58px;z-index:60;width:600px;padding:22px 26px 0;transform:translate(-50%,18px);opacity:0;pointer-events:none;transition:opacity .18s,transform .22s cubic-bezier(.2,.8,.2,1);
+  background:rgba(34,34,37,.9);backdrop-filter:blur(40px) saturate(1.3);border:1px solid rgba(255,255,255,.09);border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.ui .startm.open{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.ui .startm .s{height:34px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);border-bottom-color:#60cdff;display:flex;align-items:center;gap:10px;padding:0 14px;color:#a9a9a9;font-size:13px}
+.ui .startm .s svg{width:15px;height:15px}
+.ui .startm h5{margin:22px 8px 10px;font:600 14px "Segoe UI",Inter,sans-serif}
+.ui .startm .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;min-height:150px;align-content:start}
+.ui .startm .grid button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 2px;border:0;border-radius:4px;background:none;color:#eee;font:12px "Segoe UI",Inter,sans-serif;cursor:default}
+.ui .startm .grid button:hover{background:rgba(255,255,255,.07)}
+.ui .startm .grid svg{width:34px;height:34px}
+.ui .startm .ft{margin:10px -26px 0;padding:0 26px;height:62px;display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.18);border-top:1px solid rgba(255,255,255,.06);border-radius:0 0 8px 8px}
+.ui .startm .me{display:flex;align-items:center;gap:12px;font-size:13px}
+.ui .startm .me i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d39a5c,#7a4a26);font:600 13px Inter,sans-serif;font-style:normal}
+.ui .startm .ft svg{width:16px;height:16px;opacity:.85}
+/* windows */
+.ui .win{position:absolute;left:50%;top:calc(50% - 24px);z-index:20;width:900px;max-height:650px;display:flex;flex-direction:column;overflow:hidden;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.95);
+  background:rgba(32,32,34,.95);backdrop-filter:blur(40px);border:1px solid rgba(255,255,255,.1);border-radius:8px;box-shadow:0 28px 70px rgba(0,0,0,.6);transition:opacity .16s,transform .2s cubic-bezier(.2,.8,.2,1)}
+.ui .win.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.ui .win.max{left:0;top:0;width:100%;height:calc(100% - 48px);max-height:none;border-radius:0;transform:none!important}
+.ui .wh{height:34px;flex:none;display:flex;align-items:center;gap:10px;padding-left:12px}
+.ui .wh svg.ai{width:16px;height:16px}
+.ui .wh .ttl{flex:1;font-size:12.5px;color:#dcdcdc}
+.ui .wc{display:flex;align-self:stretch}
+.ui .wc button{width:46px;border:0;background:none;color:#ddd;display:grid;place-items:center;cursor:default;padding:0}
+.ui .wc button:hover{background:rgba(255,255,255,.08)}
+.ui .wc button.x:hover{background:#c42b1c;color:#fff}
+.ui .wc svg{width:10px;height:10px}
+.ui .crumb{flex:none;height:40px;display:flex;align-items:center;gap:8px;margin:0 10px 0;padding:0 12px;border-radius:4px;background:rgba(255,255,255,.04);font-size:13px;color:#cfcfcf}
+.ui .crumb em{font-style:normal;color:#8d8d8d}
+.ui .wb{padding:24px 32px 32px;overflow:auto}
+.ui .wb h3{font:600 34px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+.ui .wb p{color:#c6c6c6;max-width:64ch;font-size:16px}
+.ui .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.ui .card{border:1px solid rgba(255,255,255,.08);border-radius:8px;overflow:hidden;background:rgba(255,255,255,.03)}
+.ui .card:hover{background:rgba(255,255,255,.06)}
+.ui .thumb{aspect-ratio:16/8;display:grid;place-items:center;font:600 15px "Inter Tight",sans-serif;color:rgba(255,255,255,.9)}
+.ui .card .t{padding:12px 15px 15px}
+.ui .card h4{margin:0 0 4px;font:600 16px Inter,sans-serif}
+.ui .tag{display:inline-block;font-size:12.5px;color:#e0a868;margin-bottom:5px}
+.ui .card p{margin:0;font-size:14px;color:#a8a8a8}
+.ui .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.ui .chips li{border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:6px 12px;font-size:14px;color:#ddd;background:rgba(255,255,255,.03)}
+.ui .note{font-size:13px;color:#8a8a8a;margin-top:18px}
+.ui .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.ui .btn{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border-radius:4px;background:#e0a868;color:#1a1410;font-weight:600;text-decoration:none;font-size:14px}
+.ui .btn.ghost{background:rgba(255,255,255,.06);color:#eee;border:1px solid rgba(255,255,255,.12)}
+.ui button.card{display:block;width:100%;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:background .15s,transform .15s,border-color .15s}
+.ui button.card:hover{border-color:rgba(224,168,104,.45);transform:translateY(-2px)}
+.ui img.thumb{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#111}
+.ui .card .t{padding:11px 14px 13px}.ui .card p{font-size:13.5px}
+.ui .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ui .backw{border:0;background:rgba(255,255,255,.06);color:#ddd;border-radius:4px;padding:6px 12px;font:13px "Segoe UI",Inter,sans-serif;cursor:pointer;margin-bottom:16px}
+.ui .backw:hover{background:rgba(255,255,255,.12)}
+.ui .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}.ui .ph h3{margin:2px 0 0}.ui .ph .sub{margin:2px 0 0;color:#9a9a9a}
+.ui .frame{border:1px solid rgba(255,255,255,.1);border-radius:8px;overflow:hidden;background:#0c0c0d}
+.ui .fbar{height:28px;display:flex;align-items:center;gap:6px;padding:0 10px;background:rgba(255,255,255,.05);font-size:12px;color:#8d8d8d}
+.ui .fbar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18)}.ui .fbar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ui .fview{max-height:380px;overflow:auto}.ui .fview img{display:block;width:100%}
+.ui .strip{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
+.ui .strip button{flex:none;width:96px;padding:0;border:2px solid transparent;border-radius:5px;overflow:hidden;background:none;cursor:pointer;opacity:.6}
+.ui .strip button.on,.ui .strip button:hover{opacity:1;border-color:#e0a868}.ui .strip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.ui .gal{margin-bottom:16px}
+.ui .feat{margin:6px 0 0;padding-left:18px;color:#bdbdbd;font-size:14.5px;line-height:1.6}
+.ui .about{display:flex;gap:24px;align-items:flex-start}.ui .about .me{width:132px;height:132px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(224,168,104,.5)}
+.ui .wb h5{margin:22px 0 8px;font:600 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e0a868}
+.ui .also{font-size:13.5px!important;color:#8e8e8e!important;margin-top:10px}
+.ui .xp>div{padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}.ui .xp h4{margin:2px 0 0;font:600 15.5px Inter,sans-serif}
+.ui .xp .when{font-size:12.5px;color:#e0a868}.ui .xp .where{font-size:13px;color:#8e8e8e}.ui .xp p{margin:6px 0 0;font-size:14px}
+.ui .big{font:600 26px "Inter Tight",sans-serif;margin:18px 0 2px}.ui .big a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(224,168,104,.6)}
+.ui .loc{color:#8e8e8e!important;font-size:14px!important}
+.ui .win[data-win=works],.ui .win[data-win=about]{width:1000px}
+#flat .cards{grid-template-columns:1fr 1fr}#flat .about{flex-direction:column;gap:14px}#flat .about .me{width:96px;height:96px}#flat .ph{flex-direction:column;align-items:flex-start}#flat .fview{max-height:52vh}#flat .big{font-size:18px;word-break:break-all}
+#ui{width:1440px;height:810px}
+#flat{position:fixed;inset:0;z-index:15;display:none}
+body.flat #flat{display:block}body.flat #back{z-index:70}
+#flat .hello{left:20px;right:20px;top:auto;bottom:80px;text-align:left}#flat .hello h1{font-size:42px}#flat .hello p{font-size:15px}
+#flat .icons{top:70px}#flat .dico{width:84px}#flat .dico svg{width:50px;height:50px}
+#flat .srch,#flat .tray .ic{display:none}#flat .bloom{display:none}
+#flat .win{width:calc(100% - 16px);max-height:calc(100% - 120px);top:calc(50% - 10px)}#flat .wb{padding:18px}#flat .wb h3{font-size:26px}#flat .cards{grid-template-columns:1fr}
+#flat .startm{width:calc(100% - 16px)}#flat .startm .grid{grid-template-columns:repeat(4,1fr)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="start" class="loading" role="dialog" aria-label="Bjorn Tanamal portfolio: lock screen">
+  <div class="wp" aria-hidden="true"></div>
+  <div class="boot" aria-live="polite"><div class="mark">BT</div><div class="wdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="bar"><b id="pbar"></b></div><div class="pct" id="pct">Loading 0%</div></div>
+  <div class="lk"><div class="tm" id="lkT"></div><div class="dt" id="lkD"></div></div>
+  <div class="hint">Click or press any key to unlock</div>
+  <div class="si"><div class="av" aria-hidden="true"><img src="img/profile.jpg" alt=""></div><div class="nm">Bjorn Tanamal</div><div class="rl">Frontend Developer</div><button id="enter">Sign in</button>
+    <div class="wel"><div class="wdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>Welcome</div></div>
+  <div class="sys" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r="1.2" fill="#fff"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2.5" y="7" width="17" height="10" rx="2"/><rect x="4.5" y="9" width="10" height="6" rx="1" fill="#fff" stroke="none"/><path d="M21.5 10.5v3" stroke-linecap="round"/></svg></div>
+</div>
+<div id="begin"><span id="bt"></span><span class="cur"></span></div>
+
+<div id="css"></div>
+<canvas id="gl" aria-label="A dark room with a lamp-lit desk: a Lenovo LOQ laptop, a mouse on a mousepad, a steaming coffee mug, a charger plugged into a power strip, a notebook, a small plant and an architect lamp. Click the laptop to open the portfolio."></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="hud"><span class="n" data-t="Bjorn Tanamal"></span><span class="t" data-t="Frontend Developer"></span><div class="row2"><span class="c" id="clk"></span><button id="snd" aria-label="Mute sound" title="Sound"></button><button id="lite" aria-label="Light mode: turn the lamp off" title="Light mode"></button></div></div>
+<button id="back" aria-label="Close the laptop">← Back</button>
+
+<!-- the live desktop that is mapped onto the laptop screen -->
+<div id="flat" class="ui"></div>
+<div id="uiwrap" style="display:none">
+<div id="ui" class="ui"></div>
+</div>
+
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {CSS3DRenderer,CSS3DObject} from 'three/addons/renderers/CSS3DRenderer.js';
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mouse={x:0,y:0,tx:0,ty:0};
+
+const FOLDER=g=>`<svg viewBox="0 0 48 48"><path d="M4 12.5A3.5 3.5 0 0 1 7.5 9h10.2l4.3 4.2h18.5A3.5 3.5 0 0 1 44 16.7V20H4z" fill="#d99b1f"/><path d="M4 18.5h40v18A3.5 3.5 0 0 1 40.5 40h-33A3.5 3.5 0 0 1 4 36.5z" fill="#ffc83d"/><path d="M4 18.5h40v2.6H4z" fill="#ffd978"/>${g}</svg>`;
+const ICON={
+ works:FOLDER('<path d="M20.5 26.5l-4 3.5 4 3.5M27.5 26.5l4 3.5-4 3.5M25.4 25l-2.8 10" fill="none" stroke="#8a5a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'),
+ about:FOLDER('<circle cx="24" cy="27.3" r="3.3" fill="#8a5a0a"/><path d="M17.5 37c1.2-3.2 3.6-4.8 6.5-4.8s5.3 1.6 6.5 4.8" fill="#8a5a0a"/>'),
+ contact:`<svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="4" fill="#1f7ae0"/><path d="M5 14l19 13 19-13v-0a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4z" fill="#4fa3ff"/><path d="M7 13.5l17 11.6 17-11.6" fill="none" stroke="#e8f3ff" stroke-width="2.2" stroke-linejoin="round"/></svg>`
+};
+const SV={
+ start:`<svg viewBox="0 0 24 24"><rect x="2" y="2" width="9.5" height="9.5" rx="1" fill="#3fa9f5"/><rect x="12.5" y="2" width="9.5" height="9.5" rx="1" fill="#3fa9f5"/><rect x="2" y="12.5" width="9.5" height="9.5" rx="1" fill="#3fa9f5"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1" fill="#3fa9f5"/></svg>`,
+ search:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>`,
+ explorer:FOLDER(''),
+ min:`<svg viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor"/></svg>`,
+ max:`<svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" rx="1" fill="none" stroke="currentColor"/></svg>`,
+ x:`<svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor"/></svg>`,
+ wifi:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r="1.2" fill="#fff"/></svg>`,
+ vol:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" stroke-linecap="round"/></svg>`,
+ bat:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2.5" y="7" width="17" height="10" rx="2"/><rect x="4.5" y="9" width="10" height="6" rx="1" fill="#fff" stroke="none"/><path d="M21.5 10.5v3" stroke-linecap="round"/></svg>`,
+ up:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 14l5-5 5 5"/></svg>`,
+ power:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v8M7 6.3a7.5 7.5 0 1 0 10 0"/></svg>`
+};
+const BLOOM=`<svg class="bloom" viewBox="0 0 400 330" aria-hidden="true"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf8f" stop-opacity=".9"/><stop offset="1" stop-color="#7a3a14" stop-opacity="0"/></linearGradient></defs>
+ <g fill="url(#bl)"><path d="M200 300C120 250 90 150 140 40c40 70 70 160 60 260z"/><path d="M200 300c80-50 110-150 60-260-40 70-70 160-60 260z" opacity=".8"/><path d="M200 300C110 290 30 230 10 120c80 20 150 90 190 180z" opacity=".55"/><path d="M200 300c90-10 170-70 190-180-80 20-150 90-190 180z" opacity=".45"/></g></svg>`;
+/* ---------- desktop content (carried over from the previous React portfolio) ---------- */
+const ME={name:'Bjorn Tanamal',email:'bjorntanamalgrtr@gmail.com',location:'Valencia City, Bukidnon, Philippines',cv:'Bjorn_Tanamal_CV.pdf',
+  social:[['GitHub','https://github.com/Beeejooorn'],['LinkedIn','https://www.linkedin.com/in/bjorn-tanamal/'],['Instagram','https://www.instagram.com/beejoorn.dev_web/']]};
+const S=(k,l)=>({img:'img/projects/'+k+'.webp',label:l});
+const works=[
+ {id:'nova',t:'Nova',sub:'SaaS Workflow Platform',tag:'SaaS Website',status:'Live',thumb:'nova',live:'https://beeejooorn.github.io/Nova/',stack:['HTML','CSS','JavaScript','Figma'],
+  d:'A responsive SaaS-style website designed in Figma and built with modern landing page sections, dashboard-inspired UI, and polished JavaScript interactions.',
+  f:['Hero, dashboard preview, features, pricing, testimonials, CTA areas, navigation, and footer','Mobile menu, scroll animations, button interactions, pricing toggle, FAQ dropdown, carousel, and modal popup','Modern SaaS landing page design with clean visual hierarchy','Responsive delivery across desktop and mobile'],
+  shots:[S('nova','Full page')]},
+ {id:'southlight',t:'Southlight',sub:'Photography & Videography Portfolio',tag:'Webflow Portfolio',status:'Live · Client project',thumb:'southlight',live:'https://southlight-portfolio.webflow.io/',stack:['Figma','Webflow','Webflow CMS'],
+  d:'A paid Webflow portfolio website for a freelance creative professional offering photography, videography, branding, drone shots, image editing, and video editing services.',
+  f:['Figma design direction revised through client feedback','Hero, gallery grid, about, services, package/pricing section, inquiry form, footer, and social links','Webflow CMS setup for portfolio images','Fully responsive Webflow build across desktop, tablet, and mobile'],
+  shots:[S('southlight','Full page')]},
+ {id:'brew-bond',t:'Brew & Bond',sub:'Cafe Website',tag:'Cafe Website',status:'Live',thumb:'brew-bond',live:'https://beeejooorn.github.io/Brew-Bond-Cafe/',stack:['HTML','CSS','JavaScript','Figma'],
+  d:'A responsive cafe website designed and developed as a realistic brand experience with polished landing page sections.',
+  f:['Hero, promo bar, navigation, brand value cards, customer favorites, product cards, branch CTA, footer, and social links','Mobile navigation, product View More buttons, animations, scroll effects, modal popup, and menu filtering','Warm cafe-focused visual direction','Responsive delivery for desktop and mobile'],
+  shots:[S('brew-bond','Full page')]},
+ {id:'designspaces',t:'DesignSpaces',sub:'Real Estate Website',tag:'Real Estate Website',status:'Live',thumb:'designspaces',live:'https://beeejooorn.github.io/design-spaces/',stack:['HTML','CSS','JavaScript','Figma'],
+  d:'A responsive real estate website designed and developed to make property browsing feel faster, calmer, and easier to understand.',
+  f:['Property search hero, statistics, featured listings, property cards, process/service section, testimonials, CTA, and footer','Property search and filter functionality','Mobile menu, animations, scroll effects, card interactions, and modal popup behavior','Clean conversion path for inquiries'],
+  shots:[S('designspaces','Full page')]},
+ {id:'photographer',t:'Photographer Portfolio',sub:'Portfolio Website',tag:'Portfolio Website',status:'Live',thumb:'photographer',live:'https://beeejooorn.github.io/Photographer-portfolio-001/',stack:['HTML','CSS','JavaScript','Figma'],
+  d:'A responsive photographer portfolio designed and developed with a bold hero, image-focused layout, and fast gallery browsing.',
+  f:['Featured project gallery, CTA, social links, footer, and image-focused sections','Mobile navigation, image hover effects, gallery interactions, filtering, and lightbox preview','Animations, scroll effects, and contact button behavior','Minimal structure that lets the photography lead'],
+  shots:[S('photographer','Full page')]},
+ {id:'studentflow',t:'StudentFlow',sub:'Student Task Management App',tag:'Mobile App',status:'Client project',thumb:'sf-dashboard-dark',stack:['Figma','Kotlin','Jetpack Compose','Room Database','SharedPreferences'],
+  d:'A paid student client mobile app built for task management, local account access, reminders, and study progress tracking in polished light and dark interfaces.',
+  f:['Figma-designed screens developed with Kotlin and Jetpack Compose','Add, view, edit, delete, schedule, complete, and track tasks','Room Database local storage with alarm and notification reminders','Local account creation, login, profile, logout, and dark mode using SharedPreferences'],
+  shots:[S('sf-dashboard-dark','Dashboard (dark)'),S('sf-login-dark','Login (dark)'),S('sf-dashboard-light','Dashboard (light)'),S('sf-login-light','Login (light)'),S('sf-profile','Profile'),S('sf-tasks-completed','Completed tasks'),S('sf-tasks-missing','Missing tasks'),S('sf-tasks-pending','Pending tasks')]},
+ {id:'sms',t:'Student Management System',sub:'Academic Portal',tag:'Web System',status:'Client project',thumb:'sms-dashboard',stack:['HTML','CSS','PHP','MySQL','XAMPP'],
+  d:'A paid student client web system for admin access, student records, enrollment activity, and academic summaries through a dashboard workspace.',
+  f:['Admin account creation, login access, and protected account workflows','Student add, edit, update, delete, list viewing, and record filtering','Dashboard summaries for courses, year levels, recent entries, and system status','MySQL database connection with XAMPP, CRUD operations, and data handling'],
+  shots:[S('sms-dashboard','Dashboard'),S('sms-login','Admin login'),S('sms-registration','Student registration'),S('sms-enrollment','Enrollment'),S('sms-list','Student records'),S('sms-profile','Admin profile')]},
+ {id:'skin-health',t:'Skin Health',sub:'Beauty Landing Page',tag:'Web Design',status:'Design concept',thumb:'skin-health',stack:['Figma','Webflow'],
+  d:'An early skincare landing page concept in Figma focused on clean product presentation and beauty brand direction.',
+  f:['Hero section layout exploration','Clean visual presentation for product trust','Product-focused styling and beauty brand direction','Prepared as a design concept for future development'],
+  shots:[S('skin-health','Landing page')]}
+];
+const experience=[
+ ['Freelance Web Developer','Remote · Project-based','Mid 2024 – Mid 2025','Paid project work: Figma layouts, responsive HTML/CSS/JavaScript builds, Webflow development, CMS setup, contact forms, animations, revisions, and student client systems.'],
+ ['WordPress Elementor Developer Apprentice','Freelancer-guided apprenticeship','2023 – 2024','Updated WordPress Elementor sites: content, images, buttons, links, sections, mobile layouts, product pages, and small HTML/CSS snippets.'],
+ ['Webflow Developer Apprentice','Freelancer-guided paid apprenticeship','2022 – 2023','Helped build Webflow sites for business, SaaS-style, and agency clients: editing sections, following Figma references, using CMS, and improving responsive layouts.']
+];
+const ext='target="_blank" rel="noopener"';
+const card=w=>`<button class="card" data-proj="${w.id}"><img class="thumb" src="img/thumbs/${w.thumb}.webp" alt="" loading="lazy"><div class="t"><span class="tag">${w.tag} · ${w.status}</span><h4>${w.t}</h4><p>${w.sub}</p></div></button>`;
+const projView=w=>`<button class="backw" data-allworks>‹ All projects</button>
+ <div class="ph"><div><span class="tag">${w.tag} · ${w.status}</span><h3>${w.t}</h3><p class="sub">${w.sub}</p></div>
+  ${w.live?`<a class="btn" href="${w.live}" ${ext}>Visit live site ↗</a>`:''}</div>
+ <div class="gal"><div class="frame"><div class="fbar"><i></i><i></i><i></i><span>${w.live?w.live.replace(/^https?:\/\//,''):w.t}</span></div><div class="fview"><img data-main src="${w.shots[0].img}" alt="${w.t}: ${w.shots[0].label}"></div></div>
+  ${w.shots.length>1?`<div class="strip">${w.shots.map((s,i)=>`<button data-shot="${s.img}" class="${i?'':'on'}" title="${s.label}"><img src="${s.img}" alt="${s.label}" loading="lazy"></button>`).join('')}</div>`:''}</div>
+ <p>${w.d}</p><ul class="feat">${w.f.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <ul class="chips">${w.stack.map(s=>`<li>${s}</li>`).join('')}</ul>`;
+const worksGrid=`<h3>Selected work</h3><p>Websites, web apps and client projects I've designed and built. Click a project to see more.</p><div class="cards">${works.map(card).join('')}</div>`;
+const apps=[
+ {id:'works',name:'Works',body:worksGrid},
+ {id:'about',name:'About me',body:`<div class="about"><img class="me" src="img/profile.jpg" alt="Bjorn Tanamal"><div>
+   <h3>Hi, I'm Bjorn Tanamal.</h3>
+   <p>I'm a frontend developer and web designer from ${ME.location}. I design and build clean, responsive websites for brands, businesses, individuals and student clients, from Figma planning to front-end builds, Webflow development, CMS setup and responsive delivery.</p>
+   <p>I'm currently levelling up in React, TypeScript, Tailwind CSS and Node.js, and going deeper into agentic AI workflows: building with skills, agents and personalized AI tools, not just prompting.</p></div></div>
+   <h5>Skills</h5><ul class="chips">${['HTML','CSS','JavaScript','React','TypeScript','Tailwind CSS','Webflow','Figma','Responsive design','three.js','Git & GitHub'].map(s=>`<li>${s}</li>`).join('')}</ul>
+   <p class="also">Also worked with: PHP, MySQL, Node.js, Python, Kotlin, Jetpack Compose</p>
+   <h5>Experience</h5><div class="xp">${experience.map(([t,p,d,x])=>`<div><span class="when">${d}</span><h4>${t}</h4><span class="where">${p}</span><p>${x}</p></div>`).join('')}</div>
+   <h5>Education</h5><p>BSIT coursework up to 2nd year at Central Mindanao University, with continued self-directed learning in modern web development and full-stack fundamentals.</p>
+   <div class="row"><a class="btn" href="${ME.cv}" ${ext}>Download CV</a><a class="btn ghost" href="mailto:${ME.email}">Email me</a></div>`},
+ {id:'contact',name:'Contact',body:`<h3>Let's work together.</h3><p>Open to frontend development work, website projects and collaborations.</p>
+   <p class="big"><a href="mailto:${ME.email}">${ME.email}</a></p><p class="loc">${ME.location}</p>
+   <div class="row"><a class="btn" href="mailto:${ME.email}">Send an email</a>${ME.social.map(([l,h])=>`<a class="btn ghost" href="${h}" ${ext}>${l}</a>`).join('')}<a class="btn ghost" href="${ME.cv}" ${ext}>Download CV</a></div>`}
+];
+
+function buildUI(root){
+  const isFlat=root.id==='flat';
+  root.innerHTML=`${BLOOM}
+  <div class="icons">${apps.map(a=>`<button class="dico" data-dico="${a.id}">${ICON[a.id]}<span>${a.name}</span></button>`).join('')}</div>
+  <div class="hello"><small>Frontend Developer</small><h1>Hi, I'm Bjorn.</h1><p>${isFlat?'Tap an icon to open it.':'Double-click an icon on the desktop to open it.'}</p></div>
+  ${apps.map(a=>`<section class="win" data-win="${a.id}" aria-label="${a.name}"><div class="wh">${ICON[a.id].replace('<svg','<svg class="ai"')}<span class="ttl">${a.name}</span><div class="wc"><button data-min aria-label="Minimize">${SV.min}</button><button data-max aria-label="Maximize">${SV.max}</button><button class="x" data-close aria-label="Close">${SV.x}</button></div></div>
+    ${a.id==='contact'?'':`<div class="crumb"><em>Bjorn</em> › <em>Desktop</em> › ${a.name}</div>`}<div class="wb">${a.body}</div></section>`).join('')}
+  <div class="startm"><div class="s">${SV.search}<span>Search for apps, settings, and documents</span></div><h5>Pinned</h5>
+    <div class="grid">${apps.map(a=>`<button data-open="${a.id}">${ICON[a.id]}${a.name}</button>`).join('')}</div>
+    <div class="ft"><div class="me"><i style="background:url(img/profile.jpg) center/cover"></i>Bjorn Tanamal</div>${SV.power}</div></div>
+  <div class="tb"><div class="mid"><button class="tbb" data-start aria-label="Start">${SV.start}</button><div class="srch">${SV.search}Search</div>    ${apps.map(a=>`<button class="tbb" data-task="${a.id}" aria-label="${a.name}">${ICON[a.id]}</button>`).join('')}</div>
+    <div class="tray"><div class="ic">${SV.up}</div><div class="ic">${SV.wifi}${SV.vol}${SV.bat}</div><div class="clk"><span class="mc"></span><span class="md"></span></div></div></div>`;
+  let z=30;
+  const W=id=>root.querySelector(`[data-win="${id}"]`),T=id=>root.querySelector(`[data-task="${id}"]`);
+  const sync=()=>{let top=null,tz=-1;root.querySelectorAll('.win.open').forEach(w=>{const v=+w.style.zIndex||0;if(v>tz){tz=v;top=w.dataset.win}});
+    apps.forEach(a=>{const t=T(a.id);t.classList.toggle('run',W(a.id).dataset.run==='1');t.classList.toggle('act',top===a.id)})};
+  const start=on=>root.querySelector('.startm').classList.toggle('open',on);
+  const open=id=>{start(false);const w=W(id);w.dataset.run='1';w.style.zIndex=++z;w.classList.add('open');sync()};
+  const sel=id=>root.querySelectorAll('.dico').forEach(d=>d.classList.toggle('sel',d.dataset.dico===id));
+  root._sync=sync;
+  root.addEventListener('dblclick',e=>{const d=e.target.closest('[data-dico]');if(d){sel(null);open(d.dataset.dico)}});
+  root.addEventListener('click',e=>{
+    const d=e.target.closest('[data-dico]');if(d){start(false);sel(d.dataset.dico);if(isFlat){sel(null);open(d.dataset.dico)}return}
+    if(e.target.closest('[data-start]')){start(!root.querySelector('.startm.open'));return}
+    const o=e.target.closest('[data-open]');if(o){open(o.dataset.open);return}
+    const t=e.target.closest('[data-task]');if(t){const w=W(t.dataset.task);
+      if(w.classList.contains('open')&&t.classList.contains('act')){w.classList.remove('open');sync()}else open(t.dataset.task);return}
+    const pj=e.target.closest('[data-proj]');if(pj){const wb=pj.closest('.wb'),w=works.find(x=>x.id===pj.dataset.proj);wb.innerHTML=projView(w);wb.scrollTop=0;
+      const cr=wb.parentElement.querySelector('.crumb');if(cr)cr.innerHTML='<em>Bjorn</em> › <em>Desktop</em> › <em>Works</em> › '+w.t;return}
+    if(e.target.closest('[data-allworks]')){const wb=e.target.closest('.wb');wb.innerHTML=worksGrid;wb.scrollTop=0;const cr=wb.parentElement.querySelector('.crumb');if(cr)cr.innerHTML='<em>Bjorn</em> › <em>Desktop</em> › Works';return}
+    const sh=e.target.closest('[data-shot]');if(sh){const g=sh.closest('.gal');g.querySelector('[data-main]').src=sh.dataset.shot;g.querySelector('[data-main]').alt=sh.title;g.querySelectorAll('[data-shot]').forEach(b=>b.classList.toggle('on',b===sh));g.querySelector('.fview').scrollTop=0;return}
+    const w=e.target.closest('.win');
+    if(w){if(e.target.closest('[data-close]')){w.classList.remove('open','max');w.dataset.run='';sync();return}
+      if(e.target.closest('[data-min]')){w.classList.remove('open');sync();return}
+      if(e.target.closest('[data-max]')){w.classList.toggle('max');return}
+      w.style.zIndex=++z;sync();return}
+    if(!e.target.closest('.startm'))start(false);if(!e.target.closest('.tb'))sel(null)});
+}
+const closeAll=()=>document.querySelectorAll('.ui').forEach(r=>{r.querySelectorAll('.win').forEach(w=>{w.classList.remove('open','max');w.dataset.run=''});r.querySelector('.startm')?.classList.remove('open');r._sync&&r._sync()});
+buildUI($('#ui'));buildUI($('#flat'));
+const tick=()=>{const d=new Date(),t=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});if(hudOn)$('#clk').textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'});document.querySelectorAll('.ui .mc').forEach(e=>e.textContent=t);document.querySelectorAll('.ui .md').forEach(e=>e.textContent=d.toLocaleDateString([],{month:'numeric',day:'numeric',year:'numeric'}))};let hudOn=false;tick();setInterval(tick,1000);
+
+/* ---------- renderers ---------- */
+const gl=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,alpha:true,powerPreference:'high-performance'});
+gl.setPixelRatio(Math.min(devicePixelRatio,2));gl.outputColorSpace=THREE.SRGBColorSpace;gl.setClearColor(0x030305,1);
+const css=new CSS3DRenderer();$('#css').appendChild(css.domElement);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x030305,6.5,13);
+const cssScene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(32,1,.01,40);
+const K=1000,cssCam=new THREE.PerspectiveCamera(32,1,1,40000);cssCam.up.set(0,0,1);
+function resize(){const w=innerWidth,h=innerHeight;gl.setSize(w,h,false);css.setSize(w,h);cam.aspect=w/h;cam.fov=w/h<.9?46:32;cam.updateProjectionMatrix();
+  const f=$('#fx');f.width=w*Math.min(devicePixelRatio,2);f.height=h*Math.min(devicePixelRatio,2);fitShots()}
+addEventListener('resize',()=>{resize();if(state==='screen')goTo('screen',0)});
+
+/* ---------- load the baked scene ---------- */
+const GROUPS=['Floor','Desk','Laptop','Lamp','Mug','Notebook','Plant','Chair','Mouse','Charger','Cord'];
+const mgr=new THREE.LoadingManager();
+const setPct=p=>{$('#pbar').style.width=p+'%';$('#pct').textContent='Loading '+p+'%'};
+mgr.onProgress=(u,l,t)=>setPct(Math.round(l/t*100));
+const tl=new THREE.TextureLoader(mgr);
+const tex={};GROUPS.forEach(g=>{const t=tl.load('tex/'+g.toLowerCase()+'.jpg');t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;tex[g]=t});
+let screenMesh=null,laptopGroup=[],mugTop=new THREE.Vector3(),bulb=new THREE.Vector3();
+
+new GLTFLoader(mgr).load('scene.glb',g=>{onScene(g)},undefined,e=>console.error('scene.glb failed to load',e));
+function onScene(g){
+  g.scene.traverse(o=>{
+    if(!o.isMesh)return;
+    const grp=GROUPS.find(n=>o.name.startsWith(n));
+    if(o.name.startsWith('Screen')){screenMesh=o;o.material=new THREE.MeshBasicMaterial({color:0x000000,transparent:false,blending:THREE.NoBlending,opacity:0});return}
+    if(grp){o.material=dayMat(grp);if(grp==='Laptop')laptopGroup.push(o)}
+  });
+  scene.add(g.scene);
+  const mt=g.scene.getObjectByName('MugTop');if(mt)mt.getWorldPosition(mugTop);
+  const bl=g.scene.getObjectByName('BulbPoint');if(bl)bl.getWorldPosition(bulb);
+  if(screenMesh)laptopGroup.push(screenMesh);
+  setupScreen();
+}
+const T0=performance.now();mgr.onLoad=()=>{setTimeout(loadDay,1200);setPct(100);setTimeout(()=>lockState('lock'),Math.max(500,1600-(performance.now()-T0)))};
+
+/* ---------- light mode: every baked texture has a lamp-off daylight twin; the shader crossfades them ---------- */
+const NIGHT_BG=new THREE.Color(0x030305),DAY_BG=new THREE.Color(0xb5b0ab),bgNow=new THREE.Color();
+const U={mix:{value:0},dim:{value:1}};const texD={};let dayReady=false;
+function dayMat(g){const m=new THREE.MeshBasicMaterial({map:tex[g]});
+  m.onBeforeCompile=sh=>{sh.uniforms.uMap2={get value(){return texD[g]||tex[g]}};sh.uniforms.uMix=U.mix;sh.uniforms.uDim=U.dim;
+    sh.fragmentShader='uniform sampler2D uMap2;uniform float uMix;uniform float uDim;\n'+sh.fragmentShader.replace('#include <map_fragment>',
+      'vec4 tA=texture2D(map,vMapUv);vec4 tB=texture2D(uMap2,vMapUv);diffuseColor*=mix(tA,tB,uMix)*vec4(vec3(uDim),1.);')};
+  return m}
+function loadDay(){if(dayReady)return;dayReady=true;const l=new THREE.TextureLoader();
+  GROUPS.forEach(g=>l.load('tex/day/'+g.toLowerCase()+'.jpg',t=>{t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;texD[g]=t}))}
+let isDay=false,lt=null;
+function applyBg(){bgNow.copy(NIGHT_BG).lerp(DAY_BG,U.mix.value).multiplyScalar(.35+.65*U.dim.value);gl.setClearColor(bgNow,1);scene.fog.color.copy(bgNow)}
+function lampSwitch(){if(!AC||muted)return;const t=AC.currentTime;
+  [[0,.5],[.075,.32]].forEach(([dt,v])=>{const len=AC.sampleRate*.022,b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,6);
+    const s=AC.createBufferSource();s.buffer=b;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2600;bp.Q.value=.9;const g=AC.createGain();g.gain.value=v;s.connect(bp);bp.connect(g);g.connect(master);s.start(t+dt);
+    const o=AC.createOscillator(),og=AC.createGain();o.frequency.setValueAtTime(170,t+dt);o.frequency.exponentialRampToValueAtTime(70,t+dt+.05);og.gain.setValueAtTime(v*.5,t+dt);og.gain.exponentialRampToValueAtTime(.001,t+dt+.06);o.connect(og);og.connect(master);o.start(t+dt);o.stop(t+dt+.07)})}
+function setDay(on){if(on===isDay)return;isDay=on;loadDay();lampSwitch();document.body.classList.toggle('day',on);
+  const b=$('#lite');b.classList.toggle('day',on);b.innerHTML=on?LAMP_ON:LAMP_OFF;b.setAttribute('aria-label',on?'Dark mode: turn the lamp back on':'Light mode: turn the lamp off');
+  lt={t0:performance.now(),on,m0:U.mix.value}}
+function stepLight(now){if(!lt)return;const k=(now-lt.t0)/1000;
+  if(lt.on){ // lamp clicks off: the room drops dark, then daylight fills it
+    if(k<.28){U.dim.value=.22;U.mix.value=lt.m0}else{const e=Math.min(1,(k-.28)/1.3),q=1-Math.pow(1-e,3);U.mix.value=lt.m0+(1-lt.m0)*q;U.dim.value=.22+.78*q;if(e>=1)lt=null}}
+  else{ // daylight fades down, then the lamp clicks on with a little flicker
+    if(k<.7){const e=k/.7;U.dim.value=1-.62*e*e;U.mix.value=lt.m0}
+    else{U.mix.value=0;const f=k-.7;U.dim.value=f<.05?1:f<.1?.45:f<.16?1:f<.2?.7:1;if(f>.2)lt=null}}
+  applyBg()}
+const LAMP_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const LAMP_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+
+/* lamp bulb glow: soft additive sprites */
+function glowTex(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),r=x.createRadialGradient(128,128,0,128,128,128);
+  r.addColorStop(0,'rgba(255,214,150,1)');r.addColorStop(.18,'rgba(255,180,100,.55)');r.addColorStop(.5,'rgba(255,150,70,.12)');r.addColorStop(1,'rgba(255,140,60,0)');x.fillStyle=r;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)}
+function addGlow(){const t=glowTex();[[.16,.9],[.6,.32]].forEach(([s,o])=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:o,fog:false}));sp.position.copy(bulb);sp.scale.setScalar(s);scene.add(sp)})}
+
+/* live desktop on the screen (Henry-style: the WebGL canvas leaves a hole over the screen) */
+let uiObj=null,scrCenter=new THREE.Vector3(),scrNormal=new THREE.Vector3(),scrW=.286,scrH=.179;
+function setupScreen(){if(!screenMesh)return;
+  screenMesh.updateWorldMatrix(true,false);screenMesh.geometry.computeBoundingBox();
+  const bb=screenMesh.geometry.boundingBox,sz=new THREE.Vector3();bb.getSize(sz);
+  const dims=[sz.x,sz.y,sz.z].sort((a,b)=>b-a);scrW=dims[0]*screenMesh.scale.x;scrH=dims[1]*screenMesh.scale.x;
+  screenMesh.getWorldPosition(scrCenter);
+  const q=new THREE.Quaternion();screenMesh.getWorldQuaternion(q);
+  const el=$('#ui');$('#uiwrap').style.display='';uiObj=new CSS3DObject(el);uiObj.up.set(0,0,1);
+  uiObj.position.copy(scrCenter).multiplyScalar(K);uiObj.quaternion.copy(q);
+  // the screen plane faces local +Z in the export; orient the DOM so it faces the same way as the mesh normal
+  scrNormal.set(0,0,1).applyQuaternion(q);
+if(scrNormal.dot(new THREE.Vector3(0,-1,.3))<0)scrNormal.negate();
+  uiObj.lookAt(scrCenter.clone().add(scrNormal).multiplyScalar(K));
+  uiObj.scale.setScalar(scrW*K/1440);
+  cssScene.add(uiObj);fitShots()}
+
+/* ---------- camera shots ---------- */
+const desk={pos:new THREE.Vector3(),tgt:new THREE.Vector3()},screenShot={pos:new THREE.Vector3(),tgt:new THREE.Vector3()};
+const RIGHT=new THREE.Vector3(Math.cos(.28),Math.sin(.28),0),FRONT=new THREE.Vector3(Math.sin(.28),-Math.cos(.28),0);
+function fitShots(){
+  const a=innerWidth/innerHeight,narrow=a<.9;
+  // desk view: straight on to the laptop, like sitting down in front of it
+  desk.tgt.set(0.03,0.03,0.915);
+  desk.pos.set(0.03,-0.03,0.75).addScaledVector(FRONT,narrow?1.5:1.16).add(new THREE.Vector3(0,0,narrow?0.52:0.42));
+  if(screenMesh){const fov=THREE.MathUtils.degToRad(cam.fov),t=Math.tan(fov/2);
+    const d=Math.max((scrH/2)/t,(scrW/2)/(t*a))*1.13;
+    screenShot.tgt.copy(scrCenter);screenShot.pos.copy(scrCenter).addScaledVector(scrNormal,d)}}
+// far view: the desk small in the dark, slowly orbiting
+const far=t=>{const narrow=innerWidth/innerHeight<.9,r=narrow?6.2:4.7,ang=.55+(reduce?0:t*.06+mouse.x*.12),
+  h=(narrow?3.3:2.65)+(reduce?0:-mouse.y*.25);return {pos:new THREE.Vector3(Math.sin(ang)*r,-Math.cos(ang)*r,.75+h),tgt:new THREE.Vector3(0,0.03,.62)}};
+const deskShot=()=>{const p=desk.pos.clone(),g=desk.tgt.clone();if(!reduce){p.addScaledVector(RIGHT,mouse.x*.32).add(new THREE.Vector3(0,0,-mouse.y*.16));g.addScaledVector(RIGHT,mouse.x*.06).add(new THREE.Vector3(0,0,-mouse.y*.03))}return {pos:p,tgt:g}};
+
+let state='far',tw=null,orbitT=0;const curPos=new THREE.Vector3(),curTgt=new THREE.Vector3();
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function goTo(s,dur=1.3){state=s;
+  tw={from:{p:curPos.clone(),t:curTgt.clone()},t0:performance.now(),dur:reduce?0:dur*1000};
+  document.body.classList.toggle('inscreen',s==='screen');document.body.classList.remove('flat');if(s!=='screen')closeAll();
+  if(s==='desk')typeHud();}
+cam.up.set(0,0,1);
+{const s=far(0);curPos.copy(s.pos);curTgt.copy(s.tgt)}
+
+/* ---------- typed HUD + begin label ---------- */
+const typeInto=(el,txt,speed=34)=>new Promise(res=>{let i=0;const step=()=>{el.textContent=txt.slice(0,++i);i<txt.length?setTimeout(step,speed):res()};step()});
+let hudTyped=false;
+async function typeHud(){if(hudTyped)return;hudTyped=true;
+  for(const s of document.querySelectorAll('.hud [data-t]')){await typeInto(s,s.dataset.t,28)}
+  hudOn=true;tick();$('#snd').classList.add('on');$('#lite').classList.add('on')}
+
+/* ---------- sound: quiet room tone + soft clicks (Web Audio, no files) ---------- */
+let AC=null,master=null,muted=false;
+function startAudio(){try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.9;master.connect(AC.destination);rain()}catch(e){}}
+/* soft rain outside: a steady hiss, a low roof rumble and scattered droplets, all synthesized */
+function rain(){const sr=AC.sampleRate,len=sr*6,mk=(fn)=>{const b=AC.createBuffer(2,len,sr);for(let c=0;c<2;c++){const d=b.getChannelData(c);let l=0;for(let i=0;i<len;i++)d[i]=fn(i,()=>{const w=Math.random()*2-1;l=(l+.04*w)/1.04;return l})}return b};
+  const bus=AC.createGain();bus.gain.value=0;bus.connect(master);bus.gain.setTargetAtTime(1,AC.currentTime+.3,2.5);
+  const loop=(buf,nodes,g)=>{const s=AC.createBufferSource();s.buffer=buf;s.loop=true;let n=s;nodes.forEach(x=>{n.connect(x);n=x});const gg=AC.createGain();gg.gain.value=g;n.connect(gg);gg.connect(bus);s.start();return gg};
+  const f=(type,fr,q=.7)=>{const x=AC.createBiquadFilter();x.type=type;x.frequency.value=fr;x.Q.value=q;return x};
+  const hiss=loop(mk(()=>Math.random()*2-1),[f('highpass',900),f('lowpass',6500),f('peaking',3200)],.028);
+  loop(mk((i,brown)=>brown()*3.5),[f('lowpass',380)],.11);
+  const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.07;lg.gain.value=.009;lfo.connect(lg);lg.connect(hiss.gain);lfo.start();
+  const dl=Math.floor(sr*.012),db=AC.createBuffer(1,dl,sr),dd=db.getChannelData(0);for(let i=0;i<dl;i++)dd[i]=(Math.random()*2-1)*Math.pow(1-i/dl,5);
+  const drop=()=>{if(!muted&&!document.hidden){const t=AC.currentTime+.02,s=AC.createBufferSource();s.buffer=db;s.playbackRate.value=.7+Math.random()*.8;
+      const bp=f('bandpass',2200+Math.random()*4800,1.4),g=AC.createGain();g.gain.value=.006+Math.random()*Math.random()*.03;let n=g;
+      if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=Math.random()*1.6-.8;g.connect(p);n=p}
+      s.connect(bp);bp.connect(g);n.connect(bus);s.start(t)}
+    setTimeout(drop,15+Math.random()*55)};drop()}
+function click(v=.25){if(!AC||muted)return;const t=AC.currentTime,len=AC.sampleRate*.03,b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,4);const s=AC.createBufferSource();s.buffer=b;const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=1800;const g=AC.createGain();g.gain.value=v;
+  s.connect(hp);hp.connect(g);g.connect(master);s.start(t)}
+const SND_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>';
+const SND_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>';
+$('#snd').innerHTML=SND_ON;$('#lite').innerHTML=LAMP_OFF;
+$('#lite').addEventListener('pointerdown',e=>e.stopPropagation());$('#lite').onclick=e=>{e.stopPropagation();setDay(!isDay)};
+$('#snd').addEventListener('pointerdown',e=>e.stopPropagation());
+$('#snd').onclick=e=>{e.stopPropagation();muted=!muted;if(master)master.gain.value=muted?0:.9;$('#snd').innerHTML=muted?SND_OFF:SND_ON;$('#snd').setAttribute('aria-label',muted?'Turn sound on':'Mute sound')};
+
+/* ---------- interaction (Henry's flow) ----------
+   far  --click anywhere-->  desk  --hover the screen-->  screen
+   screen --cursor leaves the screen / click outside--> desk  --click empty space--> far */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+let live=false,offSince=0,beganOnce=false;
+const hit=(x,y,list)=>{ndc.set(x/innerWidth*2-1,-(y/innerHeight*2-1));ray.setFromCamera(ndc,cam);return ray.intersectObjects(list,false).length>0};
+const onScreen=(x,y,m=0)=>{const r=$('#ui').getBoundingClientRect();return x>=r.left-m&&x<=r.right+m&&y>=r.top-m&&y<=r.bottom+m};
+const flat=()=>document.body.classList.contains('flat');
+addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth*2-1;mouse.ty=e.clientY/innerHeight*2-1;if(!live||e.pointerType==='touch')return;
+  if(state==='desk'&&!tw&&screenMesh&&hit(e.clientX,e.clientY,[screenMesh])){goTo('screen',1.1);return}
+  document.body.classList.toggle('hover',state==='desk'&&hit(e.clientX,e.clientY,laptopGroup));
+  if(state==='screen'&&!tw&&!flat()){if(!onScreen(e.clientX,e.clientY,4)){if(!offSince)offSince=performance.now()}else offSince=0}});
+addEventListener('pointerdown',e=>{if(!live)return;
+  if(state==='screen'){if(!flat()&&onScreen(e.clientX,e.clientY))click(.22);else if(!flat()&&!tw)goTo('desk',1.1);return}
+  click(.12);
+  if(state==='far'){if(!beganOnce){beganOnce=true;$('#begin').classList.remove('on')}goTo('desk',1.2);return}
+  if(state==='desk'&&!tw){if(hit(e.clientX,e.clientY,laptopGroup))goTo('screen',1.1);else goTo('far',1.5)}});
+document.addEventListener('mouseleave',()=>{if(state==='screen'&&!tw)goTo('desk',1.1)});
+$('#back').onclick=e=>{e.stopPropagation();goTo('desk',1.1)};
+$('#back').addEventListener('pointerdown',e=>e.stopPropagation());
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(state==='screen')goTo('desk',1.1);else if(state==='desk')goTo('far',1.5)}});
+/* lock screen flow: loading -> lock (clock) -> sign in -> welcome -> the room */
+const lockState=c=>{const st=$('#start');st.className=c;if(c==='signin')setTimeout(()=>$('#enter').focus({preventScroll:true}),350)};
+const lkTick=()=>{const d=new Date();$('#lkT').textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M$/i,'');$('#lkD').textContent=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})};lkTick();setInterval(lkTick,1000);
+$('#start').addEventListener('click',e=>{const c=$('#start').className;if(c==='lock')lockState('signin')});
+addEventListener('keydown',e=>{const c=$('#start').className;if(c==='lock'){e.preventDefault();lockState('signin')}else if(c==='signin'&&e.key==='Escape')lockState('lock')});
+function enterScene(){$('#start').classList.add('gone');document.body.classList.add('live');
+  setTimeout(()=>{$('#begin').classList.add('on');typeInto($('#bt'),'Click anywhere to begin',40);live=true},700)}
+$('#enter').onclick=e=>{e.stopPropagation();if($('#start').className!=='signin')return;startAudio();lockState('welcome');setTimeout(enterScene,1500)};
+
+/* ---------- coffee steam: Henry-style shader smoke (twisting perlin ribbon in 3D above the mug) ---------- */
+function perlinTex(){const N=128,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),im=x.createImageData(N,N);let sd=7;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const f=new Float32Array(N*N),oct=[[4,1],[8,.5],[16,.25],[32,.125]];
+  oct.forEach(([P,A])=>{const gr=[...Array(P*P)].map(rr),sm=t=>t*t*(3-2*t);
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u=i/N*P,v=j/N*P,i0=Math.floor(u),j0=Math.floor(v),fu=sm(u-i0),fv=sm(v-j0),g=(a,b)=>gr[(b%P)*P+(a%P)];
+      f[j*N+i]+=A*((g(i0,j0)*(1-fu)+g(i0+1,j0)*fu)*(1-fv)+(g(i0,j0+1)*(1-fu)+g(i0+1,j0+1)*fu)*fv)}});
+  let lo=1e9,hi=-1e9;f.forEach(v=>{lo=Math.min(lo,v);hi=Math.max(hi,v)});
+  for(let k=0;k<N*N;k++){const v=Math.round((f[k]-lo)/(hi-lo)*255);im.data[k*4]=im.data[k*4+1]=im.data[k*4+2]=v;im.data[k*4+3]=255}
+  x.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+const smokeU={uTime:{value:0},uPerlin:{value:perlinTex()},uColor:{value:new THREE.Color(1,.93,.84)},uOpacity:{value:.55}};
+const smokeGeo=new THREE.PlaneGeometry(1,1,16,64);smokeGeo.translate(0,.5,0);smokeGeo.scale(1.5,6,1.5);
+const smoke=new THREE.Mesh(smokeGeo,new THREE.ShaderMaterial({uniforms:smokeU,transparent:true,depthWrite:false,side:THREE.DoubleSide,
+  vertexShader:`uniform float uTime;uniform sampler2D uPerlin;varying vec2 vUv;
+    vec2 rot(vec2 v,float a){float s=sin(a),c=cos(a);return mat2(c,s,-s,c)*v;}
+    void main(){vec3 p=position;float tw=texture2D(uPerlin,vec2(.5,uv.y*.2-uTime*.005)).r;p.xz=rot(p.xz,tw*10.);
+      vec2 w=vec2(texture2D(uPerlin,vec2(.25,uTime*.01)).r-.5,texture2D(uPerlin,vec2(.75,uTime*.01)).r-.5);w*=pow(uv.y,2.)*10.;p.xz+=w;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);vUv=uv;}`,
+  fragmentShader:`uniform float uTime;uniform sampler2D uPerlin;uniform vec3 uColor;uniform float uOpacity;varying vec2 vUv;
+    void main(){vec2 su=vUv;su.x*=.5;su.y*=.3;su.y-=uTime*.03;float s=texture2D(uPerlin,su).r;s=smoothstep(.4,1.,s);
+      s*=smoothstep(0.,.1,vUv.x);s*=smoothstep(1.,.9,vUv.x);s*=smoothstep(0.,.1,vUv.y);s*=smoothstep(1.,.4,vUv.y);
+      gl_FragColor=vec4(uColor,s*uOpacity);}`}));
+smoke.rotation.x=Math.PI/2;smoke.scale.setScalar(.034);smoke.renderOrder=5;
+const smokeRig=new THREE.Group();smokeRig.add(smoke);scene.add(smokeRig);
+const SM_N=new THREE.Color(1,.93,.84),SM_D=new THREE.Color(1,1,1);
+function steam(t){if(!mugTop.lengthSq()){smokeRig.visible=false;return}smokeRig.visible=true;
+  smokeRig.position.set(mugTop.x,mugTop.y,mugTop.z-.012);smokeRig.rotation.z=Math.atan2(cam.position.x-mugTop.x,-(cam.position.y-mugTop.y));
+  smokeU.uTime.value=t;smokeU.uColor.value.copy(SM_N).lerp(SM_D,U.mix.value);smokeU.uOpacity.value=.55+.3*U.mix.value}
+
+/* ---------- loop ---------- */
+resize();
+const look=new THREE.Vector3();
+function frame(now){const t=now/1000;
+  mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;
+  let pos,tgt;
+  if(offSince&&state==='screen'&&now-offSince>150){offSince=0;goTo('desk',1.1)}
+  if(state==='far'){const s=far(t);pos=s.pos;tgt=s.tgt}
+  else if(state==='desk'){const s=deskShot();pos=s.pos;tgt=s.tgt}
+  else{pos=screenShot.pos.clone();tgt=screenShot.tgt.clone()}
+  if(tw){const k=tw.dur?Math.min(1,(now-tw.t0)/tw.dur):1,e=ease(k);
+    curPos.lerpVectors(tw.from.p,pos,e);curTgt.lerpVectors(tw.from.t,tgt,e);if(k>=1){tw=null;if(state==='screen'&&innerWidth<700)document.body.classList.add('flat')}}
+  else{const k=state==='far'?.05:state==='desk'?.07:.12;curPos.lerp(pos,k);curTgt.lerp(tgt,k)}
+  cam.position.copy(curPos);cam.lookAt(curTgt);
+  stepLight(now);steam(reduce?2:t);gl.render(scene,cam);cssCam.fov=cam.fov;cssCam.aspect=cam.aspect;cssCam.updateProjectionMatrix();cssCam.position.copy(cam.position).multiplyScalar(K);cssCam.quaternion.copy(cam.quaternion);cssCam.updateMatrixWorld();css.render(cssScene,cssCam);
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+window.__scr=()=>{const v=scrCenter.clone().project(cam);return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]};
+</script>
+</body>
 </html>
