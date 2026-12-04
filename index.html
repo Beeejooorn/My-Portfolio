@@ -8,7 +8,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Bjorn Tanamal — Frontend Developer">
 <meta property="og:description" content="Sign in to Bjorn's laptop: an interactive 3D portfolio of responsive websites and web apps.">
 <meta property="og:image" content="https://bjorntanamal.vercel.app/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#030305"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#030305"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/favicon-180x180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@ body.hover #gl{cursor:pointer}
 #start.signin .wp,#start.welcome .wp{filter:blur(26px) brightness(.62);transform:scale(1.08)}
 #start .boot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:0;transition:opacity .5s}
 #start:not(.loading) .boot{opacity:0;pointer-events:none}
-#start .mark{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font:600 22px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;background:linear-gradient(140deg,#e0a868,#7a4a26);box-shadow:0 0 60px rgba(224,168,104,.25);margin-bottom:64px}
+#start .mark{display:block;width:96px;height:96px;object-fit:contain;margin:-16px 0 48px}
 .wdots{position:relative;width:42px;height:42px}
 .wdots i{position:absolute;inset:0;animation:orbit 5.4s infinite;opacity:0}
 .wdots i::after{content:"";position:absolute;left:50%;top:0;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#fff}
@@ -205,7 +205,7 @@ body.flat #flat{display:block}body.flat #back{z-index:70}
 <body>
 <div id="start" class="loading" role="dialog" aria-label="Bjorn Tanamal portfolio: lock screen">
   <div class="wp" aria-hidden="true"></div>
-  <div class="boot" aria-live="polite"><div class="mark">BT</div><div class="wdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="bar"><b id="pbar"></b></div><div class="pct" id="pct">Loading 0%</div></div>
+  <div class="boot" aria-live="polite"><img class="mark" src="icons/favicon-512x512.png" alt="Bjorn Tanamal"><div class="wdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="bar"><b id="pbar"></b></div><div class="pct" id="pct">Loading 0%</div></div>
   <div class="lk"><div class="tm" id="lkT"></div><div class="dt" id="lkD"></div></div>
   <div class="hint">Click or press any key to unlock</div>
   <div class="si"><div class="av" aria-hidden="true"><img src="img/profile.jpg" alt=""></div><div class="nm">Bjorn Tanamal</div><div class="rl">Frontend Developer</div><button id="enter">Sign in</button>
@@ -262,6 +262,10 @@ const ME={name:'Bjorn Tanamal',email:'bjorntanamalgrtr@gmail.com',location:'Vale
   social:[['GitHub','https://github.com/Beeejooorn'],['LinkedIn','https://www.linkedin.com/in/bjorn-tanamal/'],['Instagram','https://www.instagram.com/beejoorn.dev_web/']]};
 const S=(k,l)=>({img:'img/projects/'+k+'.webp',label:l});
 const works=[
+ {id:'quotely',t:'Quotely',sub:'Quotation Management App',tag:'Web App',status:'Live',thumb:'quotely',live:'https://quotely-v2.vercel.app/',stack:[],
+  d:'Quotely is a web application for organizing client quotations in one workspace. It brings quotation creation, reusable services, status tracking, and follow-ups together so the current state of each quote is easier to see.',
+  f:['Build and manage quotations with client details, services, pricing, and terms','Reuse frequently used services and packages when preparing a new quotation','Follow up with clients: see quotations that need a response and open them from the dashboard','Track each quotation by status: draft, sent, pending, approved, or rejected','Dashboard totals, a quotation timeline, and upcoming expiration dates show what needs attention'],
+  shots:[S('quotely','Dashboard')]},
  {id:'nova',t:'Nova',sub:'SaaS Workflow Platform',tag:'SaaS Website',status:'Live',thumb:'nova',live:'https://beeejooorn.github.io/Nova/',stack:['HTML','CSS','JavaScript','Figma'],
   d:'A responsive SaaS-style website designed in Figma and built with modern landing page sections, dashboard-inspired UI, and polished JavaScript interactions.',
   f:['Hero, dashboard preview, features, pricing, testimonials, CTA areas, navigation, and footer','Mobile menu, scroll animations, button interactions, pricing toggle, FAQ dropdown, carousel, and modal popup','Modern SaaS landing page design with clean visual hierarchy','Responsive delivery across desktop and mobile'],
@@ -308,7 +312,7 @@ const projView=w=>`<button class="backw" data-allworks>‹ All projects</button>
  <div class="gal"><div class="frame"><div class="fbar"><i></i><i></i><i></i><span>${w.live?w.live.replace(/^https?:\/\//,''):w.t}</span></div><div class="fview"><img data-main src="${w.shots[0].img}" alt="${w.t}: ${w.shots[0].label}"></div></div>
   ${w.shots.length>1?`<div class="strip">${w.shots.map((s,i)=>`<button data-shot="${s.img}" class="${i?'':'on'}" title="${s.label}"><img src="${s.img}" alt="${s.label}" loading="lazy"></button>`).join('')}</div>`:''}</div>
  <p>${w.d}</p><ul class="feat">${w.f.map(x=>`<li>${x}</li>`).join('')}</ul>
- <ul class="chips">${w.stack.map(s=>`<li>${s}</li>`).join('')}</ul>`;
+ ${w.stack.length?`<ul class="chips">${w.stack.map(s=>`<li>${s}</li>`).join('')}</ul>`:''}`;
 const worksGrid=`<h3>Selected work</h3><p>Websites, web apps and client projects I've designed and built. Click a project to see more.</p><div class="cards">${works.map(card).join('')}</div>`;
 const apps=[
  {id:'works',name:'Works',body:worksGrid},

@@ -25,7 +25,7 @@ Opening `index.html` straight from disk (`file://`) will NOT work.
 | `tex/lock.jpg` | Lock-screen wallpaper (Blender render of the desk) |
 | `img/` | Project screenshots, thumbnails, profile photo, OG image |
 | `Bjorn_Tanamal_CV.pdf` | CV download |
-| `favicon.svg` | Site icon |
+| `favicon.ico`, `icons/favicon-*.png` | Bjorn's BT logo: favicons, and the loading-screen logo (`icons/favicon-512x512.png`). Keep this logo; do not replace it. |
 | `lib/three.module.js` + `lib/addons/...` | three.js r160: GLTFLoader, CSS3DRenderer, BufferGeometryUtils |
 
 Groups (mesh name prefix → texture): `Floor, Desk, Laptop, Lamp, Mug, Notebook, Plant, Chair, Mouse, Charger, Cord`, declared in `const GROUPS=[...]`. Every mesh whose name starts with a group name gets `MeshBasicMaterial` with that group's baked map. There is no real-time lighting.
@@ -69,7 +69,7 @@ Special nodes in the GLB:
 
 All content is in `index.html`, near `/* ---------- desktop content`. It was carried over from the previous React portfolio's `src/data/portfolio.js`.
 - `ME`: name, email, location, CV path, and social links (GitHub, LinkedIn, Instagram).
-- `works`: 8 projects. Each has `id`, title `t`, subtitle `sub`, `tag`, `status`, `thumb`, optional `live` URL, `stack`, description `d`, features `f` and screenshots `shots`.
+- `works`: 9 projects. Each has `id`, title `t`, subtitle `sub`, `tag`, `status`, `thumb`, optional `live` URL, `stack`, description `d`, features `f` and screenshots `shots`.
   - Clicking a card opens a project page inside the Works window. The page shows a browser-frame screenshot viewer, a screenshot strip when a project has several, the features, the stack, and a "Visit live site" button.
 - `experience`: work history shown in About me.
 - `apps`: the three windows (Works, About me, Contact).
@@ -79,7 +79,7 @@ Assets:
 - `img/thumbs/<key>.webp`: 720×450 card thumbnails.
 - `img/profile.jpg`: photo used for the sign-in avatar, the Start menu and About me.
 - `img/og.jpg`: social preview image.
-- `favicon.svg`.
+- `favicon.ico` and `icons/`: the BT logo (also shown on the loading screen).
 - `Bjorn_Tanamal_CV.pdf`: the CV download.
 
 Positioning: frontend developer and web designer. Don't add AI video, CapCut or video-editing content. The old site's testimonials were intentionally not carried over.
