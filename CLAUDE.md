@@ -74,6 +74,7 @@ All content is in `index.html`, near `/* ---------- desktop content`. It was car
 - `ME`: name, email, location, CV path, and social links (GitHub, LinkedIn, Instagram).
 - `works`: 9 projects. Each has `id`, title `t`, subtitle `sub`, `tag`, `status`, `thumb`, optional `live` URL, `stack`, description `d`, features `f` and screenshots `shots`.
   - Clicking a card opens a project page inside the Works window. The page shows a browser-frame screenshot viewer, a screenshot strip when a project has several, the features, the stack, and a "Visit live site" button.
+  - Projects with a case study (currently Quotely) have a `cs` object instead of `d`/`f`: `overview` (text), `shotAlt`, and `features` as `[title, description]` pairs. Their card gets a gold "Case study" badge, and they open a different, editorial layout (`csView`): a big title hero with "Visit live project ↗", the full screenshot, "Project overview", numbered "Key features", optional "Built with" (from `stack`), and an "Explore {name}." closing with a live link and "Back to Works". To give another project a case study, add a `cs` object to it.
 - `experience`: work history shown in About me.
 - `apps`: the four desktop items: Works, About me, Contact, and `Bjorn_Tanamal_CV.txt`, a Notepad-style window showing the CV as text (`CV_TXT`) with a "Download CV (PDF)" button.
   - If the PDF CV changes, update `CV_TXT` to match. Its `=====` divider lines are drawn clipped to the window width.

@@ -158,6 +158,25 @@ body.flat #back{opacity:1;pointer-events:auto}
 .ui .strip button.on,.ui .strip button:hover{opacity:1;border-color:#e0a868}.ui .strip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
 .ui .gal{margin-bottom:16px}
 .ui .feat{margin:6px 0 0;padding-left:18px;color:#bdbdbd;font-size:14.5px;line-height:1.6}
+/* case study (projects with w.cs) */
+.ui button.card{position:relative}
+.ui .csb{position:absolute;z-index:1;top:10px;left:10px;padding:4px 9px;border-radius:999px;background:#e0a868;color:#1a1410;font:600 11.5px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.ui .card.has-cs{border-color:rgba(224,168,104,.35)}
+.ui .cs-eye{margin:4px 0 6px;font:600 12.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e0a868}.ui .cs-eye span{color:#6f6a64;margin:0 4px}
+.ui .cs-title{margin:0;font:700 clamp(44px,6vw,72px)/.95 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;text-transform:uppercase;color:#f3ede4}
+.ui .cs-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:14px 0 22px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ui .cs-hero p{margin:0;font-size:18px;color:#cfc8be}
+.ui .cs-shot{margin:0 0 30px;border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.ui .cs-shot img{display:block;width:100%;height:auto}
+.ui .cs-sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid rgba(255,255,255,.08)}
+.ui .wb .cs-sec h5{margin:2px 0 0}.ui .cs-sec>p{margin:0;font-size:16.5px;line-height:1.65;color:#d6d0c7;max-width:62ch}.ui .cs-sec .chips{margin:0}
+.ui .cs-feat{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.ui .cs-feat li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px}
+.ui .cs-feat li>span{font:600 14px "IBM Plex Mono",monospace;color:#e0a868;padding-top:2px}
+.ui .cs-feat h4{margin:0 0 4px;font:600 16.5px Inter,sans-serif;color:#f0ebe3}.ui .cs-feat p{margin:0;font-size:14.5px;color:#a9a29a;line-height:1.55}
+.ui .cs-end{margin-top:8px;padding:26px 0 6px;border-top:1px solid rgba(255,255,255,.08)}.ui .cs-end h3{margin:0}.ui .cs-end .row{margin-top:14px}
+.ui .cs-end button.btn{border:0;cursor:pointer;font-family:inherit}.ui .cs-end button.btn.ghost{border:1px solid rgba(255,255,255,.12)}
+#flat .cs-sec{grid-template-columns:1fr;gap:10px}#flat .cs-title{font-size:40px}#flat .cs-hero p{font-size:16px}
 .ui .about{display:flex;gap:24px;align-items:flex-start}.ui .about .me{width:132px;height:132px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(224,168,104,.5)}
 .ui .wb h5{margin:22px 0 8px;font:600 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e0a868}
 .ui .also{font-size:13.5px!important;color:#8e8e8e!important;margin-top:10px}
@@ -245,9 +264,15 @@ const ME={name:'Bjorn Tanamal',email:'bjorntanamalgrtr@gmail.com',location:'Vale
 const S=(k,l)=>({img:'img/projects/'+k+'.webp',label:l});
 const works=[
  {id:'quotely',t:'Quotely',sub:'Quotation Management App',tag:'Web App',status:'Live',thumb:'quotely',live:'https://quotely-v2.vercel.app/',stack:[],
-  d:'Quotely is a web application for organizing client quotations in one workspace. It brings quotation creation, reusable services, status tracking, and follow-ups together so the current state of each quote is easier to see.',
-  f:['Build and manage quotations with client details, services, pricing, and terms','Reuse frequently used services and packages when preparing a new quotation','Follow up with clients: see quotations that need a response and open them from the dashboard','Track each quotation by status: draft, sent, pending, approved, or rejected','Dashboard totals, a quotation timeline, and upcoming expiration dates show what needs attention'],
-  shots:[S('quotely','Dashboard')]},
+  shots:[S('quotely','Dashboard')],
+  /* cs = this project has a case study: it gets the case-study layout instead of the standard project page */
+  cs:{overview:'Quotely is a web application for organizing client quotations in one workspace. It brings quotation creation, reusable services, status tracking, and follow-ups together so the current state of each quote is easier to see.',
+    shotAlt:'Quotely dashboard showing quotation statistics, timeline, follow-ups and upcoming expiry dates',
+    features:[['Build and manage quotations','Create quotations with client details, services, pricing, and terms, then review saved quotes.'],
+      ['Reuse services and packages','Keep frequently used services available when preparing a new quotation.'],
+      ['Follow up with clients','See quotations that need a response and open the related quote from the dashboard.'],
+      ['Track status','View quotations by their current draft, sent, pending, approved, or rejected state.'],
+      ['See what needs attention','Dashboard totals, a quotation timeline, and upcoming expiration dates give an overview of the workspace.']]}},
  {id:'nova',t:'Nova',sub:'SaaS Workflow Platform',tag:'SaaS Website',status:'Live',thumb:'nova',live:'https://beeejooorn.github.io/Nova/',stack:['HTML','CSS','JavaScript','Figma'],
   d:'A responsive SaaS-style website designed in Figma and built with modern landing page sections, dashboard-inspired UI, and polished JavaScript interactions.',
   f:['Hero, dashboard preview, features, pricing, testimonials, CTA areas, navigation, and footer','Mobile menu, scroll animations, button interactions, pricing toggle, FAQ dropdown, carousel, and modal popup','Modern SaaS landing page design with clean visual hierarchy','Responsive delivery across desktop and mobile'],
@@ -450,8 +475,19 @@ Self-Directed Web Development & Design Learning | 2023 - Present
   Improving Tailwind CSS, React, TypeScript, and Node.js while building
   toward full-stack web development.
 `;
-const card=w=>`<button class="card" data-proj="${w.id}"><img class="thumb" src="img/thumbs/${w.thumb}.webp" alt="" loading="lazy"><div class="t"><span class="tag">${w.tag} · ${w.status}</span><h4>${w.t}</h4><p>${w.sub}</p></div></button>`;
-const projView=w=>`<button class="backw" data-allworks>‹ All projects</button>
+const card=w=>`<button class="card${w.cs?' has-cs':''}" data-proj="${w.id}">${w.cs?'<span class="csb">Case study</span>':''}<img class="thumb" src="img/thumbs/${w.thumb}.webp" alt="" loading="lazy"><div class="t"><span class="tag">${w.tag} · ${w.status}</span><h4>${w.t}</h4><p>${w.sub}</p></div></button>`;
+const csView=w=>`<button class="backw" data-allworks>‹ All projects</button>
+ <article class="cs">
+  <p class="cs-eye">Case study <span>/</span> ${w.tag}</p>
+  <h2 class="cs-title">${w.t}</h2>
+  <div class="cs-hero"><p>${w.sub}</p>${w.live?`<a class="btn" href="${w.live}" ${ext}>Visit live project ↗</a>`:''}</div>
+  <figure class="cs-shot"><img src="${w.shots[0].img}" alt="${w.cs.shotAlt||w.t}"></figure>
+  <section class="cs-sec"><h5>Project overview</h5><p>${w.cs.overview}</p></section>
+  <section class="cs-sec"><h5>Key features</h5><ol class="cs-feat">${w.cs.features.map(([t,d],i)=>`<li><span>${String(i+1).padStart(2,'0')}</span><div><h4>${t}</h4><p>${d}</p></div></li>`).join('')}</ol></section>
+  ${w.stack.length?`<section class="cs-sec"><h5>Built with</h5><ul class="chips">${w.stack.map(s=>`<li>${s}</li>`).join('')}</ul></section>`:''}
+  <div class="cs-end"><h3>Explore ${w.t}.</h3><div class="row">${w.live?`<a class="btn" href="${w.live}" ${ext}>Visit live project ↗</a>`:''}<button class="btn ghost" data-allworks>Back to Works</button></div></div>
+ </article>`;
+const projView=w=>w.cs?csView(w):`<button class="backw" data-allworks>‹ All projects</button>
  <div class="ph"><div><span class="tag">${w.tag} · ${w.status}</span><h3>${w.t}</h3><p class="sub">${w.sub}</p></div>
   ${w.live?`<a class="btn" href="${w.live}" ${ext}>Visit live site ↗</a>`:''}</div>
  <div class="gal"><div class="frame"><div class="fbar"><i></i><i></i><i></i><span>${w.live?w.live.replace(/^https?:\/\//,''):w.t}</span></div><div class="fview"><img data-main src="${w.shots[0].img}" alt="${w.t}: ${w.shots[0].label}"></div></div>
