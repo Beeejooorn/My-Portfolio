@@ -177,7 +177,26 @@ body.flat #back{opacity:1;pointer-events:auto}
 .ui .cs-end{margin-top:8px;padding:26px 0 6px;border-top:1px solid rgba(255,255,255,.08)}.ui .cs-end h3{margin:0}.ui .cs-end .row{margin-top:14px}
 .ui .cs-end button.btn{border:0;cursor:pointer;font-family:inherit}.ui .cs-end button.btn.ghost{border:1px solid rgba(255,255,255,.12)}
 #flat .cs-sec{grid-template-columns:1fr;gap:10px}#flat .cs-title{font-size:40px}#flat .cs-hero p{font-size:16px}
-.ui .about{display:flex;gap:24px;align-items:flex-start}.ui .about .me{width:132px;height:132px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(224,168,104,.5)}
+.ui .ab2{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:start}
+.ui .ab2-pic{position:sticky;top:0;margin:0}
+.ui .ab2-pic img{display:block;width:100%;height:auto;aspect-ratio:760/1144;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.ui .ab2-pic figcaption{display:flex;flex-direction:column;gap:2px;padding:14px 2px 0;font-size:13.5px;color:#9a948c}
+.ui .ab2-pic figcaption b{font:600 17px "Inter Tight",sans-serif;color:#f0ebe3}
+.ui .ab2-loc{color:#7f7a73}
+.ui .ab2-open{display:inline-flex;align-items:center;gap:8px;margin-top:10px;align-self:flex-start;padding:5px 11px;border-radius:999px;border:1px solid rgba(120,200,140,.3);background:rgba(120,200,140,.08);color:#b9e3c4;font-size:12.5px}
+.ui .ab2-open i{width:7px;height:7px;border-radius:50%;background:#6fd08c;box-shadow:0 0 0 3px rgba(111,208,140,.18)}
+.ui .wb p.ab2-eye{margin:4px 0 10px;font:600 12.5px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#e0a868}
+.ui .wb .ab2 h3{font-size:44px;margin:0 0 16px}
+.ui .wb p.ab2-lead{font-size:18.5px;line-height:1.55;color:#ece6dd;max-width:58ch}
+.ui .ab2-main>p{line-height:1.65}
+.ui .ab2-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 4px;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.ui .ab2-stats div{padding:14px 16px 14px 0}.ui .ab2-stats div+div{padding-left:16px;border-left:1px solid rgba(255,255,255,.08)}
+.ui .ab2-stats b{display:block;font:600 28px "Inter Tight",sans-serif;color:#f2b46d}.ui .ab2-stats span{font-size:13px;color:#9a948c}
+.ui .ab2-skills{display:grid;grid-template-columns:150px 1fr;gap:10px 16px;margin:0}
+.ui .ab2-skills dt{font-size:13.5px;color:#9a948c;padding-top:6px}
+.ui .ab2-skills dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.ui .ab2-skills dd span{border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:5px 10px;font-size:13.5px;color:#ddd;background:rgba(255,255,255,.03)}
+.ui .ab2 .row{margin-top:22px}
 .ui .wb h5{margin:22px 0 8px;font:600 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e0a868}
 .ui .also{font-size:13.5px!important;color:#8e8e8e!important;margin-top:10px}
 .ui .xp>div{padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}.ui .xp h4{margin:2px 0 0;font:600 15.5px Inter,sans-serif}
@@ -196,7 +215,7 @@ body.flat #back{opacity:1;pointer-events:auto}
 .ui .np-txt{flex:1;margin:0;padding:16px 20px 24px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:14px/1.55 Consolas,"Cascadia Mono","IBM Plex Mono",monospace;color:#e8e8e8;background:#1e1e1e;user-select:text;cursor:text}
 .ui .np-foot{flex:none;display:flex;gap:22px;justify-content:flex-end;padding:4px 14px;border-top:1px solid rgba(255,255,255,.08);font:12px "Segoe UI",Inter,sans-serif;color:#aaa}
 #flat .np-txt{font-size:12.5px;padding:12px 12px 20px}#flat .np-bar span{display:none}
-#flat .cards{grid-template-columns:1fr 1fr}#flat .about{flex-direction:column;gap:14px}#flat .about .me{width:96px;height:96px}#flat .ph{flex-direction:column;align-items:flex-start}#flat .fview{max-height:52vh}#flat .big{font-size:18px;word-break:break-all}
+#flat .cards{grid-template-columns:1fr 1fr}#flat .ab2{grid-template-columns:1fr;gap:18px}#flat .ab2-pic{position:static}#flat .ab2-pic img{aspect-ratio:4/5;object-position:50% 22%}#flat .ab2 h3{font-size:34px}#flat .ab2-skills{grid-template-columns:1fr;gap:4px}#flat .ab2-skills dd{margin-bottom:8px}#flat .ab2-stats b{font-size:22px}#flat .ab2-stats div{padding-right:8px}#flat .ab2-stats div+div{padding-left:10px}#flat .ph{flex-direction:column;align-items:flex-start}#flat .fview{max-height:52vh}#flat .big{font-size:18px;word-break:break-all}
 #ui{width:1440px;height:810px}
 #flat{position:fixed;inset:0;z-index:15;display:none}
 body.flat #flat{display:block}body.flat #back{z-index:70}
@@ -307,9 +326,17 @@ const works=[
   shots:[S('skin-health','Landing page')]}
 ];
 const experience=[
- ['Freelance Web Developer','Remote · Project-based','Mid 2024 – Mid 2025','Paid project work: Figma layouts, responsive HTML/CSS/JavaScript builds, Webflow development, CMS setup, contact forms, animations, revisions, and student client systems.'],
- ['WordPress Elementor Developer Apprentice','Freelancer-guided apprenticeship','2023 – 2024','Updated WordPress Elementor sites: content, images, buttons, links, sections, mobile layouts, product pages, and small HTML/CSS snippets.'],
- ['Webflow Developer Apprentice','Freelancer-guided paid apprenticeship','2022 – 2023','Helped build Webflow sites for business, SaaS-style, and agency clients: editing sections, following Figma references, using CMS, and improving responsive layouts.']
+ ['Freelance Front-End Developer & Web Designer','Remote · Project-based','2024 – Present','Paid client projects end to end: Figma design, builds in Webflow or HTML/CSS/JavaScript, CMS and form setup, revisions and launch. Clients include Southlight (Webflow portfolio), a student management system and the StudentFlow Android app.'],
+ ['WordPress / Elementor Developer (Apprenticeship)','Remote · Under a freelance web developer','2023 – 2024','Maintained and updated WordPress/Elementor sites for business, service, e-commerce, corporate and forum clients: layout and mobile fixes, content and product pages, custom HTML/CSS snippets.'],
+ ['Webflow Developer (Paid Apprenticeship)','Remote · Under a freelance web developer','2022 – 2023','Built and edited sections for business, SaaS and agency websites from Figma designs, managed CMS content, and fixed layouts across desktop, tablet and mobile.']
+];
+const skills=[
+ ['Front-End',['HTML','CSS','JavaScript','React','Responsive design','UI animations']],
+ ['Webflow & Design',['Webflow','Webflow CMS','Figma','Framer','WordPress / Elementor']],
+ ['Back-End & Data',['PHP','MySQL','REST APIs','Python']],
+ ['AI Workflow',['Claude Code','MCP integrations','Agents & skills']],
+ ['Tools',['Git','GitHub','XAMPP','Blender']],
+ ['Also familiar',['Kotlin','Jetpack Compose','Room','Java','C#']]
 ];
 const ext='target="_blank" rel="noopener"';
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -450,15 +477,20 @@ const projView=w=>w.cs?csView(w):`<button class="backw" data-allworks>‹ All pr
 const worksGrid=`<h3>Selected work</h3><p>Websites, web apps and client projects I've designed and built. Click a project to see more.</p><div class="cards">${works.map(card).join('')}</div>`;
 const apps=[
  {id:'works',name:'Works',body:worksGrid},
- {id:'about',name:'About me',body:`<div class="about"><img class="me" src="img/profile.jpg" alt="Bjorn Tanamal"><div>
-   <h3>Hi, I'm Bjorn Tanamal.</h3>
-   <p>I'm a frontend developer and web designer from ${ME.location}. I design and build clean, responsive websites for brands, businesses, individuals and student clients, from Figma planning to front-end builds, Webflow development, CMS setup and responsive delivery.</p>
-   <p>I'm currently levelling up in React, TypeScript, Tailwind CSS and Node.js, and going deeper into agentic AI workflows: building with skills, agents and personalized AI tools, not just prompting.</p></div></div>
-   <h5>Skills</h5><ul class="chips">${['HTML','CSS','JavaScript','React','TypeScript','Tailwind CSS','Webflow','Figma','Responsive design','three.js','Git & GitHub'].map(s=>`<li>${s}</li>`).join('')}</ul>
-   <p class="also">Also worked with: PHP, MySQL, Node.js, Python, Kotlin, Jetpack Compose</p>
+ {id:'about',name:'About me',body:`<div class="ab2">
+  <figure class="ab2-pic"><img src="img/profile-full.webp" alt="Bjorn Tanamal standing in a hallway, wearing a black blazer over a white shirt" width="760" height="1144" loading="lazy">
+   <figcaption><b>Bjorn Tanamal</b><span>Front-End Developer</span><span class="ab2-loc">Valencia City, Philippines</span><span class="ab2-open"><i></i>Open to full-time remote work</span></figcaption></figure>
+  <div class="ab2-main">
+   <p class="ab2-eye">About me</p>
+   <h3>Hi, I'm Bjorn.</h3>
+   <p class="ab2-lead">I'm a front-end developer and web designer. I turn Figma designs into responsive, launch-ready websites, hand-coded in HTML, CSS, JavaScript and React, or built in Webflow when clients need a CMS they can manage themselves.</p>
+   <p>I've been building for the web since 2022, through freelance client work and two apprenticeships under a professional web developer. I own the full delivery: design, build, CMS and forms, animations, client revisions and launch. Now I'm growing into full-stack development (REST APIs, databases) and bringing AI tools into my workflow, working toward AI-powered applications.</p>
+   <div class="ab2-stats"><div><b>2022</b><span>Building websites since</span></div><div><b>${works.length}</b><span>Projects in Works</span></div><div><b>3</b><span>Roles, freelance and apprenticeships</span></div></div>
+   <h5>Skills</h5><dl class="ab2-skills">${skills.map(([g,l])=>`<dt>${g}</dt><dd>${l.map(x=>`<span>${x}</span>`).join('')}</dd>`).join('')}</dl>
    <h5>Experience</h5><div class="xp">${experience.map(([t,p,d,x])=>`<div><span class="when">${d}</span><h4>${t}</h4><span class="where">${p}</span><p>${x}</p></div>`).join('')}</div>
-   <h5>Education</h5><p>BSIT coursework up to 2nd year at Central Mindanao University, with continued self-directed learning in modern web development and full-stack fundamentals.</p>
-   <div class="row"><a class="btn" href="${ME.cv}" ${ext}>Download CV</a><a class="btn ghost" href="mailto:${ME.email}">Email me</a></div>`},
+   <h5>Education</h5><div class="xp"><div><span class="when">2 years completed</span><h4>BS Information Technology</h4><span class="where">Central Mindanao University</span><p>Coursework in web development, database systems, mobile development, UI design, systems analysis, networking and Python.</p></div></div>
+   <div class="row"><a class="btn" href="${ME.cv}" ${ext}>Download CV</a><a class="btn ghost" href="mailto:${ME.email}">Email me</a></div>
+  </div></div>`},
  {id:'contact',name:'Contact',body:`<h3>Let's work together.</h3><p>Open to frontend development work, website projects and collaborations.</p>
    <p class="big"><a href="mailto:${ME.email}">${ME.email}</a></p><p class="loc">${ME.location}</p>
    <div class="row"><a class="btn" href="mailto:${ME.email}">Send an email</a>${ME.social.map(([l,h])=>`<a class="btn ghost" href="${h}" ${ext}>${l}</a>`).join('')}<a class="btn ghost" href="${ME.cv}" ${ext}>Download CV</a></div>`},
