@@ -74,6 +74,7 @@ body.flat #back{opacity:1;pointer-events:auto}
 .ui .dico:hover{background:rgba(255,255,255,.1)}
 .ui .dico.sel{background:rgba(120,170,230,.28);border-color:rgba(150,190,240,.45)}
 .ui .dico svg{width:58px;height:58px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+.ui .dico span{max-width:100%;overflow-wrap:anywhere;text-align:center}
 .ui .hello{position:absolute;right:96px;top:118px;text-align:right;max-width:640px;pointer-events:none}
 .ui .hello small{font:600 13px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e3b07a}
 .ui .hello h1{font:600 80px/1 "Inter Tight",sans-serif;letter-spacing:-.035em;margin:16px 0 18px}
@@ -165,6 +166,17 @@ body.flat #back{opacity:1;pointer-events:auto}
 .ui .big{font:600 26px "Inter Tight",sans-serif;margin:18px 0 2px}.ui .big a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(224,168,104,.6)}
 .ui .loc{color:#8e8e8e!important;font-size:14px!important}
 .ui .win[data-win=works],.ui .win[data-win=about]{width:1000px}
+/* CV.txt: a Notepad-style window */
+.ui .win[data-win=cv]{width:820px;height:600px;background:rgba(32,32,32,.97)}
+.ui .win[data-win=cv] .wb{flex:1;min-height:0;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.ui .np-txt{min-height:0}
+.ui .np-rule{display:inline-block;width:100%;overflow:hidden;white-space:nowrap;vertical-align:top;color:#8a8a8a}
+.ui .np-bar{flex:none;display:flex;align-items:center;gap:2px;padding:4px 8px;border-bottom:1px solid rgba(255,255,255,.08);font:13px "Segoe UI",Inter,sans-serif;color:#ddd}
+.ui .np-bar span{padding:4px 10px;border-radius:4px}.ui .np-bar span:hover{background:rgba(255,255,255,.08)}
+.ui .np-bar .btn{margin-left:auto;min-height:30px;padding:0 14px;font-size:13px}
+.ui .np-txt{flex:1;margin:0;padding:16px 20px 24px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:14px/1.55 Consolas,"Cascadia Mono","IBM Plex Mono",monospace;color:#e8e8e8;background:#1e1e1e;user-select:text;cursor:text}
+.ui .np-foot{flex:none;display:flex;gap:22px;justify-content:flex-end;padding:4px 14px;border-top:1px solid rgba(255,255,255,.08);font:12px "Segoe UI",Inter,sans-serif;color:#aaa}
+#flat .np-txt{font-size:12.5px;padding:12px 12px 20px}#flat .np-bar span{display:none}
 #flat .cards{grid-template-columns:1fr 1fr}#flat .about{flex-direction:column;gap:14px}#flat .about .me{width:96px;height:96px}#flat .ph{flex-direction:column;align-items:flex-start}#flat .fview{max-height:52vh}#flat .big{font-size:18px;word-break:break-all}
 #ui{width:1440px;height:810px}
 #flat{position:fixed;inset:0;z-index:15;display:none}
@@ -207,6 +219,7 @@ const mouse={x:0,y:0,tx:0,ty:0};
 
 const FOLDER=g=>`<svg viewBox="0 0 48 48"><path d="M4 12.5A3.5 3.5 0 0 1 7.5 9h10.2l4.3 4.2h18.5A3.5 3.5 0 0 1 44 16.7V20H4z" fill="#d99b1f"/><path d="M4 18.5h40v18A3.5 3.5 0 0 1 40.5 40h-33A3.5 3.5 0 0 1 4 36.5z" fill="#ffc83d"/><path d="M4 18.5h40v2.6H4z" fill="#ffd978"/>${g}</svg>`;
 const ICON={
+ cv:`<svg viewBox="0 0 48 48"><path d="M11 4h18l10 10v28a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#f4f4f4"/><path d="M29 4v8a2 2 0 0 0 2 2h8z" fill="#c9c9c9"/><path d="M14.5 21h19M14.5 25.5h19M14.5 30h19M14.5 34.5h12" stroke="#7a7a7a" stroke-width="1.8" stroke-linecap="round"/><rect x="13" y="8" width="11" height="7" rx="1.5" fill="#1f7ae0"/><text x="18.5" y="13.4" font-family="Segoe UI,Arial,sans-serif" font-size="5" font-weight="700" fill="#fff" text-anchor="middle">TXT</text></svg>`,
  works:FOLDER('<path d="M20.5 26.5l-4 3.5 4 3.5M27.5 26.5l4 3.5-4 3.5M25.4 25l-2.8 10" fill="none" stroke="#8a5a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'),
  about:FOLDER('<circle cx="24" cy="27.3" r="3.3" fill="#8a5a0a"/><path d="M17.5 37c1.2-3.2 3.6-4.8 6.5-4.8s5.3 1.6 6.5 4.8" fill="#8a5a0a"/>'),
  contact:`<svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="4" fill="#1f7ae0"/><path d="M5 14l19 13 19-13v-0a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4z" fill="#4fa3ff"/><path d="M7 13.5l17 11.6 17-11.6" fill="none" stroke="#e8f3ff" stroke-width="2.2" stroke-linejoin="round"/></svg>`
@@ -220,7 +233,7 @@ const SV={
  x:`<svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor"/></svg>`,
  wifi:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r="1.2" fill="#fff"/></svg>`,
  vol:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" stroke-linecap="round"/></svg>`,
- bat:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2.5" y="7" width="17" height="10" rx="2"/><rect x="4.5" y="9" width="10" height="6" rx="1" fill="#fff" stroke="none"/><path d="M21.5 10.5v3" stroke-linecap="round"/></svg>`,
+ bat:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" role="img" aria-label="Battery charging"><title>Charging</title><rect x="2.5" y="7" width="17" height="10" rx="2"/><path d="M21.5 10.5v3" stroke-linecap="round"/><path d="M12.4 8.2 7.9 12.6h3.4l-1.5 3.3 4.6-4.6h-3.4z" fill="#fff" stroke="none"/></svg>`,
  up:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 14l5-5 5 5"/></svg>`,
  power:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v8M7 6.3a7.5 7.5 0 1 0 10 0"/></svg>`
 };
@@ -274,6 +287,169 @@ const experience=[
  ['Webflow Developer Apprentice','Freelancer-guided paid apprenticeship','2022 – 2023','Helped build Webflow sites for business, SaaS-style, and agency clients: editing sections, following Figma references, using CMS, and improving responsive layouts.']
 ];
 const ext='target="_blank" rel="noopener"';
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+/* the CV as a plain-text file on the laptop desktop (same content as Bjorn_Tanamal_CV.pdf) */
+const CV_TXT=`HERVY BJORN C. TANAMAL
+Web Developer & Web Designer | Front-End Development | Webflow Development
+
+Valencia City, Bukidnon, Philippines
+bjorntanamalgrtr@gmail.com | 0976 344 3001
+LinkedIn:  linkedin.com/in/bjorn-tanamal
+GitHub:    github.com/Beeejooorn
+Portfolio: bjorntanamal.vercel.app
+
+======================================================================
+PROFESSIONAL SUMMARY
+======================================================================
+Web Developer and Web Designer with hands-on experience designing and
+developing responsive websites using HTML, CSS, JavaScript, Webflow, and
+Figma. Able to handle both the design and development side of website
+projects, from Figma layout planning to front-end implementation, Webflow
+builds, CMS setup, contact forms, animations, client feedback revisions,
+and mobile-responsive delivery. Experienced in paid client projects,
+student client systems, remote project-based work, WordPress Elementor
+support, and commercial-ready portfolio websites.
+
+======================================================================
+CORE SKILLS
+======================================================================
+Web Development   HTML, CSS, JavaScript, PHP, Responsive Website
+                  Development, Front-End Development
+Web Design        Figma, UI Layout Design, Website Wireframing, Visual
+                  Design, Brand-Focused Layouts, Responsive Design
+Webflow / CMS     Webflow Development, Webflow CMS, Contact Forms,
+                  Responsive Webflow Layouts, WordPress Elementor,
+                  WordPress CMS Management
+Mobile / App Dev  Kotlin, Jetpack Compose, Room Database,
+                  SharedPreferences, Local App Development
+Currently         React, TypeScript, Node.js, Tailwind CSS,
+Improving         Full-Stack Web Development
+Strengths         Problem-Solving, Remote Work, Client Feedback Handling,
+                  Independent Work, Detail-Oriented Execution, Adaptability
+
+======================================================================
+CLIENT & PROJECT-BASED WORK
+======================================================================
+Southlight - Paid Freelance Client Webflow Portfolio
+Role: Web Designer & Webflow Developer
+Tools: Figma, Webflow, Webflow CMS, Responsive Design
+  - Designed and developed a paid Webflow portfolio website for a
+    freelance creative professional offering photography, videography,
+    branding, drone shots, image editing, and video editing services.
+  - Created Southlight's first online portfolio presence: hero, gallery
+    grid, about, services, package/pricing, working inquiry form, footer,
+    and social links.
+  - Designed the layout in Figma, revised the visual direction based on
+    client feedback, then developed the approved version in Webflow.
+  - Implemented Webflow CMS for portfolio images and built a fully
+    responsive layout across desktop, tablet, and mobile.
+  - Handled a complex visual grid, high-quality video presentation, and a
+    minimalist design direction while keeping the site smooth and
+    client-ready.
+
+StudentFlow - Paid Student Client Mobile Application
+Role: Mobile App Designer & Developer
+Tools: Figma, Kotlin, Jetpack Compose, Room Database, SharedPreferences
+  - Designed and developed a local student task management mobile app
+    used for a school requirement presentation and approved by the client.
+  - Designed all app screens in Figma and developed the approved interface
+    using Kotlin and Jetpack Compose.
+  - Built task features to add, view, edit, delete, schedule, complete,
+    and track pending tasks.
+  - Integrated Room Database, alarm/notification reminders, local account
+    creation/login/profile/logout, and dark mode using SharedPreferences.
+  - Solved implementation challenges involving Room Database integration
+    and alarm/notification functionality.
+
+Student Management System - Paid Student Client Web System
+Role: Web System Designer & Developer
+Tools: HTML, CSS, PHP, MySQL, XAMPP
+  - Developed a web-based student management system for a school
+    requirement presentation, focused on admin access and student records.
+  - Designed the system interface independently based on client
+    requirements.
+  - Built admin account creation, login, student add/edit/update/delete,
+    student list viewing, and filtering by course and year level.
+  - Connected the system to MySQL using XAMPP and handled the database
+    connection, CRUD operations, data handling, and filters.
+
+======================================================================
+COMMERCIAL-READY WEBSITE PROJECTS
+======================================================================
+Nova - SaaS Website                       Figma, HTML, CSS, JavaScript
+  - Responsive SaaS-style website: hero, dashboard preview, features,
+    pricing, testimonials, CTA areas, navigation, and footer.
+  - JavaScript interactions: mobile menu, scroll animations, pricing
+    toggle, FAQ dropdown, carousel/slider, modal popup, buttons.
+
+Brew & Bond - Cafe Website                Figma, HTML, CSS, JavaScript
+  - Responsive cafe website: hero, promo bar, navigation, brand value
+    cards, customer favorites, product cards, branch CTA, footer, socials.
+  - Mobile navigation, product "View More" buttons, animations, scroll
+    effects, modal popup, and menu filtering.
+
+DesignSpaces - Real Estate Website        Figma, HTML, CSS, JavaScript
+  - Responsive real estate website: property search hero, statistics,
+    featured listings, property cards, process/service section,
+    testimonials, CTA, and footer.
+  - Property search/filter, mobile menu, animations, scroll effects,
+    property card interactions, and modal popup behavior.
+
+Photographer Portfolio - Portfolio Website  Figma, HTML, CSS, JavaScript
+  - Responsive photographer portfolio: bold hero, featured project
+    gallery, CTA, social links, footer, and image-focused layout.
+  - Mobile navigation, image hover effects, gallery interactions,
+    animations, scroll effects, filtering, lightbox preview.
+
+Skin Health - Beauty Landing Page Design Concept               Figma
+  - Early skincare landing page concept focused on hero layout, clean
+    visual presentation, product-focused styling, and brand direction.
+
+======================================================================
+PROFESSIONAL EXPERIENCE
+======================================================================
+Freelance Web Developer / Project-Based Website Developer
+Remote / Project-Based | Mid 2024 - Mid 2025
+  - Worked remotely on paid project-based web development tasks, student
+    client projects, Webflow websites, commercial-ready portfolio builds,
+    and smaller website/portfolio revisions for local freelancers.
+  - Handled Figma design, layout planning, HTML/CSS/JavaScript
+    development, Webflow development, responsive design, CMS setup,
+    contact forms, animations, revisions, and portfolio improvements.
+  - Interpreted instructions from chat messages, screenshots, reference
+    websites, Figma designs, video calls, and direct feedback.
+
+WordPress Elementor Website Developer Apprentice
+Freelancer-Guided Apprenticeship | 2023 - 2024
+  - Supported a freelance web developer with WordPress Elementor updates
+    across business, service, e-commerce, company, and forum-style sites.
+  - Updated content, images, buttons, links, and sections; fixed spacing,
+    alignment, and layout issues; adjusted mobile layouts; edited product
+    pages; and improved page presentation.
+  - Added small HTML/CSS snippets inside WordPress.
+
+Webflow Developer Apprentice
+Freelancer-Guided Paid Apprenticeship | 2022 - 2023
+  - Assisted a freelance web developer with Webflow builds for business,
+    SaaS-style, and agency websites.
+  - Built and edited sections, updated text/images, fixed spacing/layout
+    issues, and made pages responsive across desktop, tablet, and mobile.
+  - Used Webflow CMS and followed Figma design references.
+
+======================================================================
+EDUCATION & SELF-DIRECTED LEARNING
+======================================================================
+Central Mindanao University | 2022 - 2024
+Bachelor of Science in Information Technology
+(undergraduate coursework up to 2nd year)
+  Web development, programming, database systems, mobile app
+  development, UI design, software development, networking, systems
+  analysis, and Python.
+
+Self-Directed Web Development & Design Learning | 2023 - Present
+  Improving Tailwind CSS, React, TypeScript, and Node.js while building
+  toward full-stack web development.
+`;
 const card=w=>`<button class="card" data-proj="${w.id}"><img class="thumb" src="img/thumbs/${w.thumb}.webp" alt="" loading="lazy"><div class="t"><span class="tag">${w.tag} · ${w.status}</span><h4>${w.t}</h4><p>${w.sub}</p></div></button>`;
 const projView=w=>`<button class="backw" data-allworks>‹ All projects</button>
  <div class="ph"><div><span class="tag">${w.tag} · ${w.status}</span><h3>${w.t}</h3><p class="sub">${w.sub}</p></div>
@@ -296,7 +472,9 @@ const apps=[
    <div class="row"><a class="btn" href="${ME.cv}" ${ext}>Download CV</a><a class="btn ghost" href="mailto:${ME.email}">Email me</a></div>`},
  {id:'contact',name:'Contact',body:`<h3>Let's work together.</h3><p>Open to frontend development work, website projects and collaborations.</p>
    <p class="big"><a href="mailto:${ME.email}">${ME.email}</a></p><p class="loc">${ME.location}</p>
-   <div class="row"><a class="btn" href="mailto:${ME.email}">Send an email</a>${ME.social.map(([l,h])=>`<a class="btn ghost" href="${h}" ${ext}>${l}</a>`).join('')}<a class="btn ghost" href="${ME.cv}" ${ext}>Download CV</a></div>`}
+   <div class="row"><a class="btn" href="mailto:${ME.email}">Send an email</a>${ME.social.map(([l,h])=>`<a class="btn ghost" href="${h}" ${ext}>${l}</a>`).join('')}<a class="btn ghost" href="${ME.cv}" ${ext}>Download CV</a></div>`},
+ {id:'cv',name:'Bjorn_Tanamal_CV.txt',title:'Bjorn_Tanamal_CV.txt - Notepad',body:`<div class="np-bar"><span>File</span><span>Edit</span><span>View</span><a class="btn" href="${ME.cv}" download="Bjorn_Tanamal_CV.pdf">Download CV (PDF)</a></div>
+   <pre class="np-txt" tabindex="0">${esc(CV_TXT).replace(/^=+$/gm,'<span class="np-rule">'+'='.repeat(140)+'</span>')}</pre><div class="np-foot"><span>UTF-8</span><span>Windows (CRLF)</span><span>100%</span></div>`}
 ];
 
 function buildUI(root){
@@ -304,8 +482,8 @@ function buildUI(root){
   root.innerHTML=`${BLOOM}
   <div class="icons">${apps.map(a=>`<button class="dico" data-dico="${a.id}">${ICON[a.id]}<span>${a.name}</span></button>`).join('')}</div>
   <div class="hello"><small>Frontend Developer</small><h1>Hi, I'm Bjorn.</h1><p>${isFlat?'Tap an icon to open it.':'Double-click an icon on the desktop to open it.'}</p></div>
-  ${apps.map(a=>`<section class="win" data-win="${a.id}" aria-label="${a.name}"><div class="wh">${ICON[a.id].replace('<svg','<svg class="ai"')}<span class="ttl">${a.name}</span><div class="wc"><button data-min aria-label="Minimize">${SV.min}</button><button data-max aria-label="Maximize">${SV.max}</button><button class="x" data-close aria-label="Close">${SV.x}</button></div></div>
-    ${a.id==='contact'?'':`<div class="crumb"><em>Bjorn</em> › <em>Desktop</em> › ${a.name}</div>`}<div class="wb">${a.body}</div></section>`).join('')}
+  ${apps.map(a=>`<section class="win" data-win="${a.id}" aria-label="${a.name}"><div class="wh">${ICON[a.id].replace('<svg','<svg class="ai"')}<span class="ttl">${a.title||a.name}</span><div class="wc"><button data-min aria-label="Minimize">${SV.min}</button><button data-max aria-label="Maximize">${SV.max}</button><button class="x" data-close aria-label="Close">${SV.x}</button></div></div>
+    ${a.id==='contact'||a.id==='cv'?'':`<div class="crumb"><em>Bjorn</em> › <em>Desktop</em> › ${a.name}</div>`}<div class="wb">${a.body}</div></section>`).join('')}
   <div class="startm"><div class="s">${SV.search}<span>Search for apps, settings, and documents</span></div><h5>Pinned</h5>
     <div class="grid">${apps.map(a=>`<button data-open="${a.id}">${ICON[a.id]}${a.name}</button>`).join('')}</div>
     <div class="ft"><div class="me"><i style="background:url(img/profile.jpg) center/cover"></i>Bjorn Tanamal</div>${SV.power}</div></div>
@@ -319,6 +497,17 @@ function buildUI(root){
   const open=id=>{start(false);const w=W(id);w.dataset.run='1';w.style.zIndex=++z;w.classList.add('open');sync()};
   const sel=id=>root.querySelectorAll('.dico').forEach(d=>d.classList.toggle('sel',d.dataset.dico===id));
   root._sync=sync;
+  const scroller=w=>w.querySelector('.np-txt')||w.querySelector('.wb');
+  const crumbTo=(wb,html)=>{const cr=wb.parentElement.querySelector('.crumb');if(cr)cr.innerHTML=html};
+  const showProj=(wb,id)=>{const w=works.find(x=>x.id===id);if(!w)return;wb.innerHTML=projView(w);wb.scrollTop=0;wb.closest('.win').dataset.shown=id;
+    crumbTo(wb,'<em>Bjorn</em> › <em>Desktop</em> › <em>Works</em> › '+w.t)};
+  /* snapshot of the desktop (open windows, order, maximized, open project, scroll) so a visitor
+     who opens a project's live site can come back to exactly where they were */
+  root._snap=()=>[...root.querySelectorAll('.win')].filter(w=>w.dataset.run==='1').map(w=>({id:w.dataset.win,open:w.classList.contains('open'),
+    max:w.classList.contains('max'),z:+w.style.zIndex||0,proj:w.dataset.shown||'',scroll:scroller(w).scrollTop}));
+  root._restore=list=>{list.sort((a,b)=>a.z-b.z).forEach(s=>{const w=W(s.id);if(!w)return;const wb=w.querySelector('.wb');
+    if(s.proj)showProj(wb,s.proj);w.dataset.run='1';w.style.zIndex=++z;w.classList.toggle('max',s.max);w.classList.toggle('open',s.open);
+    const sc=scroller(w);sc.scrollTop=s.scroll;setTimeout(()=>{sc.scrollTop=s.scroll},120)});sync()};
   root.addEventListener('dblclick',e=>{const d=e.target.closest('[data-dico]');if(d){sel(null);open(d.dataset.dico)}});
   root.addEventListener('click',e=>{
     const d=e.target.closest('[data-dico]');if(d){start(false);sel(d.dataset.dico);if(isFlat){sel(null);open(d.dataset.dico)}return}
@@ -326,9 +515,8 @@ function buildUI(root){
     const o=e.target.closest('[data-open]');if(o){open(o.dataset.open);return}
     const t=e.target.closest('[data-task]');if(t){const w=W(t.dataset.task);
       if(w.classList.contains('open')&&t.classList.contains('act')){w.classList.remove('open');sync()}else open(t.dataset.task);return}
-    const pj=e.target.closest('[data-proj]');if(pj){const wb=pj.closest('.wb'),w=works.find(x=>x.id===pj.dataset.proj);wb.innerHTML=projView(w);wb.scrollTop=0;
-      const cr=wb.parentElement.querySelector('.crumb');if(cr)cr.innerHTML='<em>Bjorn</em> › <em>Desktop</em> › <em>Works</em> › '+w.t;return}
-    if(e.target.closest('[data-allworks]')){const wb=e.target.closest('.wb');wb.innerHTML=worksGrid;wb.scrollTop=0;const cr=wb.parentElement.querySelector('.crumb');if(cr)cr.innerHTML='<em>Bjorn</em> › <em>Desktop</em> › Works';return}
+    const pj=e.target.closest('[data-proj]');if(pj){showProj(pj.closest('.wb'),pj.dataset.proj);return}
+    if(e.target.closest('[data-allworks]')){const wb=e.target.closest('.wb');wb.innerHTML=worksGrid;wb.scrollTop=0;delete wb.closest('.win').dataset.shown;crumbTo(wb,'<em>Bjorn</em> › <em>Desktop</em> › Works');return}
     const sh=e.target.closest('[data-shot]');if(sh){const g=sh.closest('.gal');g.querySelector('[data-main]').src=sh.dataset.shot;g.querySelector('[data-main]').alt=sh.title;g.querySelectorAll('[data-shot]').forEach(b=>b.classList.toggle('on',b===sh));g.querySelector('.fview').scrollTop=0;return}
     const w=e.target.closest('.win');
     if(w){if(e.target.closest('[data-close]')){w.classList.remove('open','max');w.dataset.run='';sync();return}
@@ -337,7 +525,6 @@ function buildUI(root){
       w.style.zIndex=++z;sync();return}
     if(!e.target.closest('.startm'))start(false);if(!e.target.closest('.tb'))sel(null)});
 }
-const closeAll=()=>document.querySelectorAll('.ui').forEach(r=>{r.querySelectorAll('.win').forEach(w=>{w.classList.remove('open','max');w.dataset.run=''});r.querySelector('.startm')?.classList.remove('open');r._sync&&r._sync()});
 buildUI($('#ui'));buildUI($('#flat'));
 const tick=()=>{const d=new Date(),t=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});if(hudOn)$('#clk').textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'});document.querySelectorAll('.ui .mc').forEach(e=>e.textContent=t);document.querySelectorAll('.ui .md').forEach(e=>e.textContent=d.toLocaleDateString([],{month:'numeric',day:'numeric',year:'numeric'}))};let hudOn=false;tick();setInterval(tick,1000);
 
@@ -449,7 +636,9 @@ let state='far',tw=null,orbitT=0;const curPos=new THREE.Vector3(),curTgt=new THR
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 function goTo(s,dur=1.3){state=s;
   tw={from:{p:curPos.clone(),t:curTgt.clone()},t0:performance.now(),dur:reduce?0:dur*1000};
-  document.body.classList.toggle('inscreen',s==='screen');document.body.classList.remove('flat');if(s!=='screen')closeAll();
+  document.body.classList.toggle('inscreen',s==='screen');document.body.classList.remove('flat');offSince=0;
+  // leaving the laptop keeps its windows as they are (like a real laptop); only the Start menu closes
+  if(s!=='screen')document.querySelectorAll('.ui .startm.open').forEach(m=>m.classList.remove('open'));
   if(s==='desk')typeHud();}
 cam.up.set(0,0,1);
 {const s=far(0);curPos.copy(s.pos);curTgt.copy(s.tgt)}
@@ -494,23 +683,45 @@ $('#snd').onclick=e=>{e.stopPropagation();muted=!muted;if(master)master.gain.val
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
 let live=false,offSince=0,beganOnce=false;
 const hit=(x,y,list)=>{ndc.set(x/innerWidth*2-1,-(y/innerHeight*2-1));ray.setFromCamera(ndc,cam);return ray.intersectObjects(list,false).length>0};
-const onScreen=(x,y,m=0)=>{const r=$('#ui').getBoundingClientRect();return x>=r.left-m&&x<=r.right+m&&y>=r.top-m&&y<=r.bottom+m};
+// m = margin on the left/right/top edges; b = margin below the screen (Infinity: anywhere below the screen still counts,
+// so overshooting the taskbar onto the keyboard never throws the visitor out)
+const onScreen=(x,y,m=0,b=m)=>{const r=$('#ui').getBoundingClientRect();return x>=r.left-m&&x<=r.right+m&&y>=r.top-m&&y<=r.bottom+b};
 const flat=()=>document.body.classList.contains('flat');
+/* away = the visitor is on another tab or window (e.g. a project's live site). While away, and for a moment
+   after coming back, leaving the screen is ignored so they return to the laptop exactly as they left it. */
+let away=false,awayAt=0,backAt=0;
+const goneAway=()=>{away=true;awayAt=performance.now();offSince=0},
+  cameBack=()=>{if(!away)return;away=false;backAt=performance.now();offSince=0;try{sessionStorage.removeItem('bt-return')}catch(_){}};
+addEventListener('blur',goneAway);addEventListener('focus',cameBack);
+document.addEventListener('visibilitychange',()=>document.hidden?goneAway():cameBack());
+// a link opened in a background tab never takes focus away: treat the visitor as back once the page is visibly focused again
+const settling=()=>{if(away&&!document.hidden&&document.hasFocus()&&performance.now()-awayAt>800)cameBack();return away||performance.now()-backAt<1200};
 addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth*2-1;mouse.ty=e.clientY/innerHeight*2-1;if(!live||e.pointerType==='touch')return;
   if(state==='desk'&&!tw&&screenMesh&&hit(e.clientX,e.clientY,[screenMesh])){goTo('screen',1.1);return}
   document.body.classList.toggle('hover',state==='desk'&&hit(e.clientX,e.clientY,laptopGroup));
-  if(state==='screen'&&!tw&&!flat()){if(!onScreen(e.clientX,e.clientY,4)){if(!offSince)offSince=performance.now()}else offSince=0}});
+  if(state==='screen'&&!tw&&!flat()){if(!settling()&&!onScreen(e.clientX,e.clientY,16,Infinity)){if(!offSince)offSince=performance.now()}else offSince=0}});
 addEventListener('pointerdown',e=>{if(!live)return;if(!AC)startAudio();
-  if(state==='screen'){if(!flat()&&onScreen(e.clientX,e.clientY))click(.22);else if(!flat()&&!tw)goTo('desk',1.1);return}
+  if(state==='screen'){if(!flat()&&onScreen(e.clientX,e.clientY,0,60))click(.22);else if(!flat()&&!tw)goTo('desk',1.1);return}
   click(.12);
   if(state==='far'){if(!beganOnce){beganOnce=true;$('#begin').classList.remove('on')}goTo('desk',1.2);return}
   if(state==='desk'&&!tw){if(hit(e.clientX,e.clientY,laptopGroup))goTo('screen',1.1);else goTo('far',1.5)}});
-document.addEventListener('mouseleave',()=>{if(state==='screen'&&!tw)goTo('desk',1.1)});
+// cursor leaving the browser window: leaves the laptop, except through the bottom edge (just below the taskbar)
+// or when the visitor is switching to another tab/window
+document.addEventListener('mouseleave',e=>{if(state==='screen'&&!tw&&!settling()&&e.clientY<innerHeight-8)goTo('desk',1.1)});
+/* opening a project's live site (or any link that opens a new tab) from the laptop: remember the desktop,
+   so that even if the browser reloads this tab, the visitor comes back to the same windows and project */
+const RET='bt-return';
+document.addEventListener('click',e=>{const a=e.target.closest('.ui a[target=_blank]');if(!a)return;goneAway();
+  const root=a.closest('.ui');try{sessionStorage.setItem(RET,JSON.stringify({t:Date.now(),wins:root._snap()}))}catch(_){}},true);
+function restoreReturn(){let s=null;try{s=JSON.parse(sessionStorage.getItem(RET));sessionStorage.removeItem(RET)}catch(_){}
+  if(!s||!Array.isArray(s.wins)||Date.now()-s.t>3*3600e3)return false;
+  document.querySelectorAll('.ui').forEach(r=>r._restore(JSON.parse(JSON.stringify(s.wins))));
+  beganOnce=true;$('#begin').classList.remove('on');goTo('screen',1.6);typeHud();return true}
 $('#back').onclick=e=>{e.stopPropagation();goTo('desk',1.1)};
 $('#back').addEventListener('pointerdown',e=>e.stopPropagation());
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(state==='screen')goTo('desk',1.1);else if(state==='desk')goTo('far',1.5)}});
 function enterScene(){$('#start').classList.add('gone');document.body.classList.add('live');
-  setTimeout(()=>{$('#begin').classList.add('on');typeInto($('#bt'),'Click anywhere to begin',40);live=true},700)}
+  setTimeout(()=>{live=true;if(restoreReturn())return;$('#begin').classList.add('on');typeInto($('#bt'),'Click anywhere to begin',40)},700)}
 
 /* ---------- coffee steam: Henry-style shader smoke (twisting perlin ribbon in 3D above the mug) ---------- */
 function perlinTex(){const N=128,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),im=x.createImageData(N,N);let sd=7;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -546,7 +757,7 @@ const look=new THREE.Vector3();
 function frame(now){const t=now/1000;
   mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;
   let pos,tgt;
-  if(offSince&&state==='screen'&&now-offSince>150){offSince=0;goTo('desk',1.1)}
+  if(offSince&&state==='screen'&&!settling()&&now-offSince>250){offSince=0;goTo('desk',1.1)}
   if(state==='far'){const s=far(t);pos=s.pos;tgt=s.tgt}
   else if(state==='desk'){const s=deskShot();pos=s.pos;tgt=s.tgt}
   else{pos=screenShot.pos.clone();tgt=screenShot.tgt.clone()}

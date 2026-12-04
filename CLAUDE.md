@@ -44,11 +44,16 @@ Special nodes in the GLB:
 2. **Camera state machine** (`state`):
    - `far`: slow orbit with mouse parallax. Click anywhere → `desk`.
    - `desk`: front view of the desk with strong mouse follow. Hovering the screen mesh → `screen`. Clicking empty space → `far`.
-   - `screen`: the camera flies into the laptop screen. The cursor leaving the screen for 150 ms, or a click outside, goes back to `desk`. Esc steps back one level.
+   - `screen`: the camera flies into the laptop screen. Leaving goes back to `desk`: the cursor more than 16 px past the left, right or top edge for 250 ms, the cursor leaving the browser window (except through the bottom edge), a click outside the screen (clicks up to 60 px below it still count as on-screen), or Esc (steps back one level).
+   - Moving the cursor below the screen never leaves: Bjorn asked that overshooting the taskbar must not throw visitors out.
+   - Leaving the laptop keeps its windows open as they were (only the Start menu closes).
+   - While the visitor is on another tab or window (`away`, set on `blur`, `visibilitychange` and on clicking a `target=_blank` link) and for 1.2 s after they return, leaving the screen is ignored, so they come back to the laptop exactly as they left it.
+   - Clicking a new-tab link inside the laptop also saves a snapshot of the windows (`root._snap()`: open, maximized, z-order, open project, scroll) to `sessionStorage['bt-return']`. If the browser reloads the tab, `enterScene()` restores it with `restoreReturn()` and goes straight into the screen. The snapshot is cleared when the visitor returns without a reload.
    - On narrow or touch screens, tapping the screen dives in, then a flat full-screen copy of the desktop (`#flat`) shows with a "← Back" button.
 3. **Laptop desktop** (`buildUI(root)`): built twice, once into `#ui` (the CSS3D object, 1440×810, 16:9) and once into `#flat` (phones).
    - Desktop icons: double-click on desktop, tap on phone.
    - Taskbar with running indicators, Start menu, and windows with minimize, maximize and close.
+   - The tray shows wifi, volume and a charging battery (the 3D laptop is plugged into its charger).
 4. **HUD** (top-left, typed in on first desk arrival): name, title and live clock, plus:
    - `#snd`: mute.
    - `#lite`: light mode.
@@ -70,7 +75,8 @@ All content is in `index.html`, near `/* ---------- desktop content`. It was car
 - `works`: 9 projects. Each has `id`, title `t`, subtitle `sub`, `tag`, `status`, `thumb`, optional `live` URL, `stack`, description `d`, features `f` and screenshots `shots`.
   - Clicking a card opens a project page inside the Works window. The page shows a browser-frame screenshot viewer, a screenshot strip when a project has several, the features, the stack, and a "Visit live site" button.
 - `experience`: work history shown in About me.
-- `apps`: the three windows (Works, About me, Contact).
+- `apps`: the four desktop items: Works, About me, Contact, and `Bjorn_Tanamal_CV.txt`, a Notepad-style window showing the CV as text (`CV_TXT`) with a "Download CV (PDF)" button.
+  - If the PDF CV changes, update `CV_TXT` to match. Its `=====` divider lines are drawn clipped to the window width.
 
 Assets:
 - `img/projects/<key>.webp`: full screenshots, max 1200px wide.
