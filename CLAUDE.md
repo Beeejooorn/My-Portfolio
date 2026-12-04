@@ -22,7 +22,6 @@ Opening `index.html` straight from disk (`file://`) will NOT work.
 | `scene.glb` | Exported Blender scene: meshes + UVs only, no materials or lights |
 | `tex/<group>.jpg` | Baked lighting textures, night (lamp on) |
 | `tex/day/<group>.jpg` | Baked textures for light mode (lamp off, daylight) |
-| `tex/lock.jpg` | Lock-screen wallpaper (Blender render of the desk) |
 | `img/` | Project screenshots, thumbnails, profile photo, OG image |
 | `Bjorn_Tanamal_CV.pdf` | CV download |
 | `favicon.ico`, `icons/favicon-*.png` | Bjorn's BT logo: favicons, and the loading-screen logo (`icons/favicon-512x512.png`). Keep this logo; do not replace it. |
@@ -37,12 +36,11 @@ Special nodes in the GLB:
 
 ## How the page works (in order)
 
-1. **Boot → lock → sign in.** This copies the Windows 11 flow:
-   - `#start` gets class `loading`: logo, five-dot spinner and progress bar fed by `LoadingManager`.
-   - Class `lock`: wallpaper, big clock and date. Click or any key moves on.
-   - Class `signin`: "BT" avatar and the Sign in button `#enter`.
-   - Clicking Sign in calls `enterScene()` directly. There is no Welcome spinner: the BT loading screen is the only loader.
-   - `startAudio()` runs inside the Sign in click, because browsers only allow audio after a user gesture.
+1. **Loading screen, then straight into the room.**
+   - `#start` (class `loading`) shows the BT logo, five-dot spinner and progress bar fed by `LoadingManager`.
+   - When loading finishes, `mgr.onLoad` calls `enterScene()`, which fades `#start` out and shows "Click anywhere to begin".
+   - This is the only intro screen. Bjorn asked for no lock screen, no sign-in screen and no Welcome spinner; don't add them back.
+   - `startAudio()` runs on the first click in the room (`pointerdown`), because browsers only allow audio after a user gesture.
 2. **Camera state machine** (`state`):
    - `far`: slow orbit with mouse parallax. Click anywhere → `desk`.
    - `desk`: front view of the desk with strong mouse follow. Hovering the screen mesh → `screen`. Clicking empty space → `far`.
@@ -77,7 +75,7 @@ All content is in `index.html`, near `/* ---------- desktop content`. It was car
 Assets:
 - `img/projects/<key>.webp`: full screenshots, max 1200px wide.
 - `img/thumbs/<key>.webp`: 720×450 card thumbnails.
-- `img/profile.jpg`: photo used for the sign-in avatar, the Start menu and About me.
+- `img/profile.jpg`: photo used in the Start menu and About me.
 - `img/og.jpg`: social preview image.
 - `favicon.ico` and `icons/`: the BT logo (also shown on the loading screen).
 - `Bjorn_Tanamal_CV.pdf`: the CV download.
@@ -95,7 +93,7 @@ Steps (ask Bjorn before anything destructive or before pushing):
 2. Back up the old site: `git tag react-portfolio-final` and `git push origin react-portfolio-final`.
 3. Create branch `3d-portfolio`. Remove everything tracked except `.git` (`git rm -r .`). Then copy in every file from this folder, keeping the structure.
 4. Run it locally with `npx serve .` and check:
-   - lock screen → sign in → room;
+   - loading screen → room;
    - hover into the laptop;
    - Works, a project page, About me, Contact;
    - light mode, sound;
@@ -131,6 +129,6 @@ The 3D scene is authored in Blender 5.x on Bjorn's laptop:
 ## Style rules
 
 - Moody, dark, modern. The warm tungsten lamp is the main light. Light mode is a calm warm greige, not pure white.
-- Windows 11 visual language on the laptop and lock screen. Accent `#e0a868` / `#f2b46d`.
+- Windows 11 visual language on the laptop desktop. Accent `#e0a868` / `#f2b46d`.
 - Interaction should stay faithful to Henry Heffernan's portfolio: hover-to-enter screen, click-out to leave, no extra on-screen buttons on desktop.
 - Respect `prefers-reduced-motion` (already wired through `reduce`).
