@@ -207,6 +207,9 @@ body.flat #back{opacity:1;pointer-events:auto}
 /* CV.txt: a Notepad-style window */
 .ui .win[data-win=cv]{width:820px;height:600px;background:rgba(32,32,32,.97)}
 .ui .win[data-win=cv] .wb{flex:1;min-height:0;padding:0;display:flex;flex-direction:column;overflow:hidden}
+/* maximize always fills the desktop, whatever a window's own size is */
+.ui .win.max[data-win]{width:100%;height:calc(100% - 48px)}
+.ui .win.max .ab2{grid-template-columns:320px minmax(0,1fr);gap:56px}
 .ui .np-txt{min-height:0}
 .ui .np-rule{display:inline-block;width:100%;overflow:hidden;white-space:nowrap;vertical-align:top;color:#8a8a8a}
 .ui .np-bar{flex:none;display:flex;align-items:center;gap:2px;padding:4px 8px;border-bottom:1px solid rgba(255,255,255,.08);font:13px "Segoe UI",Inter,sans-serif;color:#ddd}
