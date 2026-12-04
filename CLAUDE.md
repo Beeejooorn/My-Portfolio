@@ -74,7 +74,7 @@ All content is in `index.html`, near `/* ---------- desktop content`. It was car
 - `ME`: name, email, location, CV path, and social links (GitHub, LinkedIn, Instagram).
 - `works`: 9 projects. Each has `id`, title `t`, subtitle `sub`, `tag`, `status`, `thumb`, optional `live` URL, `stack`, description `d`, features `f` and screenshots `shots`.
   - Clicking a card opens a project page inside the Works window. The page shows a browser-frame screenshot viewer, a screenshot strip when a project has several, the features, the stack, and a "Visit live site" button.
-  - Projects with a case study (currently Quotely) have a `cs` object instead of `d`/`f`: `overview` (text), `shotAlt`, and `features` as `[title, description]` pairs. Their card gets a gold "Case study" badge, and they open a different, editorial layout (`csView`): a big title hero with "Visit live project ↗", the full screenshot, "Project overview", numbered "Key features", optional "Built with" (from `stack`), and an "Explore {name}." closing with a live link and "Back to Works". To give another project a case study, add a `cs` object to it.
+  - Projects with a case study (currently Quotely) have a `cs` object instead of `d`/`f`: `overview` (text), `shotAlt`, and `features` as `[title, description]` pairs. Their card gets a light-blue "Case study" badge, and they open a different, editorial layout (`csView`): a big title hero with "Visit live project ↗", the full screenshot, "Project overview", numbered "Key features", optional "Built with" (from `stack`), and an "Explore {name}." closing with a live link and "Back to Works". To give another project a case study, add a `cs` object to it.
 - `experience` and `skills`: work history and grouped skills shown in About me. Both match the CV; keep them in sync when the CV changes.
   - About me is a two-column layout: Bjorn's full-length photo (`img/profile-full.webp`) in a sticky left column with name, role and an "Open to full-time remote work" badge; on the right, intro, a three-number stats row, skills, experience, education and buttons. On phones it stacks, photo first.
 - `apps`: the four desktop items: Works, About me, Contact, and `Bjorn_Tanamal_CV.txt`, a Notepad-style window showing the CV as text (`CV_TXT`) with a "Download CV (PDF)" button.
@@ -138,6 +138,7 @@ The 3D scene is authored in Blender 5.x on Bjorn's laptop:
 ## Style rules
 
 - Moody, dark, modern. The warm tungsten lamp is the main light. Light mode is a calm warm greige, not pure white.
-- Windows 11 visual language on the laptop desktop. Accent `#e0a868` / `#f2b46d`.
+- Windows 11 visual language on the laptop desktop.
+- Color scheme (Bjorn's choice): navy/blue palette `#0A1931` (deepest navy), `#1A3D63` (navy), `#4A7FA7` (steel blue), `#B3CFE5` (light blue, the accent: labels, numbers, primary buttons with `#0A1931` text) and `#F6FAFD` (headings). Also in `:root` as `--navy --navy2 --steel --sky --mist`. Greys are cool, tinted toward blue. It applies to the laptop desktop, windows, HUD and prompts. The 3D room keeps its baked warm lamp light, the BT loader stays black and white, and the Windows app icons keep their own colors.
 - Interaction should stay faithful to Henry Heffernan's portfolio: hover-to-enter screen, click-out to leave, no extra on-screen buttons on desktop.
 - Respect `prefers-reduced-motion` (already wired through `reduce`).
