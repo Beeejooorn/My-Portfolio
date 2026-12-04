@@ -106,8 +106,8 @@ Steps (ask Bjorn before anything destructive or before pushing):
 
 ## Still to do
 
-- [ ] Migration above
-- [ ] Absolute `og:image` URL after the domain is confirmed
+- [x] Migration above (live on Vercel at https://bjorntanamal.vercel.app; old site tagged `react-portfolio-final`)
+- [x] Absolute `og:image` URL (`https://bjorntanamal.vercel.app/img/og.jpg`)
 - [ ] Optional: self-host the Google Fonts
 
 ## Deploying
