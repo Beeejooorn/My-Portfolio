@@ -49,7 +49,9 @@ Special nodes in the GLB:
    - Leaving the laptop keeps its windows open as they were (only the Start menu closes).
    - While the visitor is on another tab or window (`away`, set on `blur`, `visibilitychange` and on clicking a `target=_blank` link) and for 1.2 s after they return, leaving the screen is ignored, so they come back to the laptop exactly as they left it.
    - Clicking a new-tab link inside the laptop also saves a snapshot of the windows (`root._snap()`: open, maximized, z-order, open project, scroll) to `sessionStorage['bt-return']`. If the browser reloads the tab, `enterScene()` restores it with `restoreReturn()` and goes straight into the screen. The snapshot is cleared when the visitor returns without a reload.
-   - On narrow or touch screens, tapping the screen dives in, then a flat full-screen copy of the desktop (`#flat`) shows with a "← Back" button.
+   - Touch: `touch` (from `(pointer: coarse)`, then updated from each `pointerdown`'s `pointerType`) adds `body.touch`. On touch the prompts say "Tap anywhere to begin", then "Tap the laptop to open it" in the desk view (there is no hover), desktop icons open with one tap, and a "← Back" button shows while inside the laptop.
+   - Flat mode: when the camera arrives at the screen and `wantFlat()` is true, a flat full-screen copy of the desktop (`#flat`) shows with "← Back". `wantFlat()` is true whenever the 1440 px desktop would be drawn narrower than ~860 px (phones, portrait tablets, small windows) or on touch screens under 500 px tall (phones in landscape). Windows in `#flat` start below the Back button. Resizing or rotating keeps flat mode on without flashing it off, so window scroll positions survive.
+   - While flat mode covers the screen, the WebGL and CSS3D layers are hidden and the render loop skips drawing, to save battery on phones.
 3. **Laptop desktop** (`buildUI(root)`): built twice, once into `#ui` (the CSS3D object, 1440×810, 16:9) and once into `#flat` (phones).
    - Desktop icons: double-click on desktop, tap on phone.
    - Taskbar with running indicators, Start menu, and windows with minimize, maximize and close.
@@ -61,7 +63,7 @@ Special nodes in the GLB:
    - `dayMat()` patches `MeshBasicMaterial` via `onBeforeCompile` to crossfade night and day maps with uniforms `U.mix` and `U.dim`.
    - `setDay()` and `stepLight()` run the lamp-off / lamp-on animation.
    - It also lerps the clear color and fog (night `#030305`, day `#b5b0ab`) and plays the synthesized lamp-switch click.
-   - Day textures lazy-load about 1.2 s after the night scene is ready.
+   - Day textures lazy-load about 1.2 s after the night scene is ready (6 s on touch devices; not at all on data-saver or 2g/3g connections, where they load when light mode is first turned on).
 6. **Coffee steam:** a Henry / three.js-journey style shader. It's a twisted plane using a procedurally generated tileable perlin texture (`perlinTex()`), billboarded around the vertical axis. It's white in both modes.
 7. **Audio** (all synthesized with Web Audio, no files):
    - `rain()`: steady hiss, low roof rumble and random panned droplets.
@@ -123,6 +125,7 @@ Steps (ask Bjorn before anything destructive or before pushing):
 It's static, so it works on GitHub Pages, Netlify, Vercel or Cloudflare Pages with no build step. Publish the repo root.
 - Keep the folder structure: `index.html` loads `scene.glb`, `tex/...` and `lib/...` by relative path.
 - On Vercel or Netlify, set "framework: none / other" and leave the build command empty.
+- `vercel.json` also sets caching: `lib/` (vendored three.js, never changes) is cached for a year; `tex/`, `img/`, `icons/` and `scene.glb` for an hour, then served from cache while revalidating for up to a week. If you replace an image with a new one under the same name, returning visitors may see the old one once before it refreshes.
 - Total size is about 9 MB, mostly textures. The night set loads first and the day set lazy-loads.
 
 ## Re-baking the 3D scene (only if the room itself changes)
