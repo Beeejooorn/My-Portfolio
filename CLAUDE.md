@@ -41,7 +41,7 @@ Special nodes in the GLB:
    - `#start` gets class `loading`: logo, five-dot spinner and progress bar fed by `LoadingManager`.
    - Class `lock`: wallpaper, big clock and date. Click or any key moves on.
    - Class `signin`: "BT" avatar and the Sign in button `#enter`.
-   - Class `welcome`, then `enterScene()`.
+   - Clicking Sign in calls `enterScene()` directly. There is no Welcome spinner: the BT loading screen is the only loader.
    - `startAudio()` runs inside the Sign in click, because browsers only allow audio after a user gesture.
 2. **Camera state machine** (`state`):
    - `far`: slow orbit with mouse parallax. Click anywhere → `desk`.
