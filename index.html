@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#030305"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/favicon-180x180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet, modern, late night at one desk
    IDEA: a single lamp-lit desk floating in the dark; the laptop is the way in
@@ -87,6 +87,8 @@ body.inscreen .hud{opacity:0;pointer-events:none}
 .hud button.on{opacity:1}
 .hud button svg{width:15px;height:15px}
 .hud button:hover,.hud button:focus-visible{border-color:#B3CFE5;outline:none}
+#toast{position:fixed;z-index:20;left:50%;bottom:clamp(64px,9vh,96px);transform:translate(-50%,12px);max-width:calc(100vw - 32px);padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:rgba(10,25,49,.92);backdrop-filter:blur(10px);color:var(--mist);font:500 14px/1.45 Inter,sans-serif;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#toast.on{opacity:1;transform:translate(-50%,0)}#toast b{font-weight:600;color:var(--sky)}
 #back{position:fixed;z-index:10;right:clamp(16px,2.4vw,30px);top:clamp(16px,2.4vw,30px);min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(10,25,49,.66);backdrop-filter:blur(10px);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s}
 body.flat #back{opacity:1;pointer-events:auto}
 #back:hover,#back:focus-visible{border-color:var(--warm);outline:none}
@@ -174,35 +176,57 @@ body.flat #back{opacity:1;pointer-events:auto}
 .ui .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ui .backw{border:0;background:rgba(255,255,255,.06);color:#cdd8e4;border-radius:4px;padding:6px 12px;font:13px "Segoe UI",Inter,sans-serif;cursor:pointer;margin-bottom:16px}
 .ui .backw:hover{background:rgba(255,255,255,.12)}
-.ui .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}.ui .ph h3{margin:2px 0 0}.ui .ph .sub{margin:2px 0 0;color:#8a95a1}
-.ui .frame{border:1px solid rgba(255,255,255,.1);border-radius:8px;overflow:hidden;background:#08152a}
-.ui .fbar{height:28px;display:flex;align-items:center;gap:6px;padding:0 10px;background:rgba(255,255,255,.05);font-size:12px;color:#7d8894}
-.ui .fbar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18)}.ui .fbar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ui .fview{max-height:380px;overflow:auto}.ui .fview img{display:block;width:100%}
-.ui .strip{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
-.ui .strip button{flex:none;width:96px;padding:0;border:2px solid transparent;border-radius:5px;overflow:hidden;background:none;cursor:pointer;opacity:.6}
-.ui .strip button.on,.ui .strip button:hover{opacity:1;border-color:#B3CFE5}.ui .strip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
-.ui .gal{margin-bottom:16px}
-.ui .feat{margin:6px 0 0;padding-left:18px;color:#adb8c4;font-size:14.5px;line-height:1.6}
 /* case study (projects with w.cs) */
 .ui button.card{position:relative}
 .ui .csb{position:absolute;z-index:1;top:10px;left:10px;padding:4px 9px;border-radius:999px;background:#B3CFE5;color:#0A1931;font:600 11.5px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .ui .card.has-cs{border-color:rgba(179,207,229,.35)}
-.ui .cs-eye{margin:4px 0 6px;font:600 12.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B3CFE5}.ui .cs-eye span{color:#56708a;margin:0 4px}
-.ui .cs-title{margin:0;font:700 clamp(44px,6vw,72px)/.95 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;text-transform:uppercase;color:#F6FAFD}
-.ui .cs-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:14px 0 22px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.1)}
-.ui .cs-hero p{margin:0;font-size:18px;color:#c4d3e1}
-.ui .cs-shot{margin:0 0 30px;border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.ui .cs-shot img{display:block;width:100%;height:auto}
-.ui .cs-sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid rgba(255,255,255,.08)}
-.ui .wb .cs-sec h5{margin:2px 0 0}.ui .cs-sec>p{margin:0;font-size:16.5px;line-height:1.65;color:#cfdbe7;max-width:62ch}.ui .cs-sec .chips{margin:0}
-.ui .cs-feat{list-style:none;margin:0;padding:0;display:grid;gap:18px}
-.ui .cs-feat li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px}
-.ui .cs-feat li>span{font:600 14px "IBM Plex Mono",monospace;color:#B3CFE5;padding-top:2px}
-.ui .cs-feat h4{margin:0 0 4px;font:600 16.5px Inter,sans-serif;color:#F6FAFD}.ui .cs-feat p{margin:0;font-size:14.5px;color:#9fb3c7;line-height:1.55}
-.ui .cs-end{margin-top:8px;padding:26px 0 6px;border-top:1px solid rgba(255,255,255,.08)}.ui .cs-end h3{margin:0}.ui .cs-end .row{margin-top:14px}
-.ui .cs-end button.btn{border:0;cursor:pointer;font-family:inherit}.ui .cs-end button.btn.ghost{border:1px solid rgba(255,255,255,.12)}
-#flat .cs-sec{grid-template-columns:1fr;gap:10px}#flat .cs-title{font-size:40px}#flat .cs-hero p{font-size:16px}
+.ui .cs{container-type:inline-size;font:15px/1.6 Inter,system-ui,sans-serif;color:var(--ink)}
+.ui .cs p{max-width:none}
+.ui .cs .cs-eye{margin:22px 0 8px;font:600 12.5px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}.ui .cs .cs-eye span{color:#56708a;margin:0 6px}
+.ui .cs .cs-title{margin:0;font:700 72px/.95 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;text-transform:uppercase;color:var(--mist)}
+.ui .cs .cs-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:16px 0 22px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ui .cs .cs-hero.solo{margin-bottom:0}
+.ui .cs .cs-hero p{margin:0;font-size:18px;line-height:1.6;color:#c4d3e1;max-width:520px}
+.ui .cs .cs-btns{display:flex;gap:8px}
+.ui .cs .cs-btn{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:5px;font:600 14px Inter,sans-serif;text-decoration:none;background:var(--sky);color:var(--navy);transition:background .15s}
+.ui .cs .cs-btn:hover{background:var(--mist)}
+.ui .cs figure{margin:0}
+.ui .cs .cs-shot{border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.ui .cs .cs-shot img{display:block;width:100%;height:auto}
+.ui .cs .cs-shot.tall{max-height:560px;overflow:auto;overscroll-behavior:contain}
+.ui .cs .cs-meta{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:10px;margin:26px 0}
+.ui .cs .cs-meta>div{background:rgba(26,61,99,.35);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.ui .cs .cs-k{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.ui .cs .cs-v{margin-top:4px;font:600 15px/1.45 Inter,sans-serif;color:var(--mist)}
+.ui .cs .cs-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6fd3a4;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 3px rgba(111,211,164,.18)}
+.ui .cs .cs-pi{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ui .cs .cs-pi.one{grid-template-columns:1fr}
+.ui .cs .cs-card{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:rgba(10,25,49,.45)}
+.ui .cs h5{margin:0 0 8px;font:600 12.5px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.ui .cs .cs-card p{margin:0;font-size:16px;line-height:1.6;color:#cfdbe7}
+.ui .cs .cs-did{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:14px 0 8px;padding:14px 20px;border:1px solid var(--line);border-radius:10px}
+.ui .cs .cs-did p{margin:0;font-size:15px;line-height:1.6;color:#cfdbe7}.ui .cs .cs-did b{font:600 12.5px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-right:10px}
+.ui .cs .cs-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}.ui .cs .cs-chips li{font-size:12.5px;line-height:1.6;padding:4px 10px;border-radius:4px;border:1px solid var(--line);color:var(--sky);background:rgba(179,207,229,.06)}
+.ui .cs .cs-sh{display:flex;align-items:baseline;gap:12px;margin:40px 0 6px}.ui .cs .cs-sh h4{margin:0;font:700 26px "Inter Tight",sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:var(--mist)}.ui .cs .cs-sh span{font:600 12px "IBM Plex Mono",monospace;color:var(--mute);letter-spacing:.12em}
+.ui .cs .cs-feat{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:30px;align-items:center;padding:28px 0;border-top:1px solid rgba(255,255,255,.08)}
+.ui .cs .cs-feat.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.ui .cs .cs-feat.flip .cs-txt{order:2}
+.ui .cs .cs-feat.solo{grid-template-columns:1fr;padding:20px 0}
+.ui .cs .cs-num{font:600 13px "IBM Plex Mono",monospace;color:var(--sky);letter-spacing:.1em}
+.ui .cs .cs-feat h3{margin:6px 0 10px;font:700 26px/1.15 "Inter Tight",sans-serif;letter-spacing:-.01em;color:var(--mist)}
+.ui .cs .cs-feat p{margin:0;font-size:15.5px;line-height:1.65;color:#a9bdd0}
+.ui .cs .cs-feat.solo .cs-num+p{margin-top:6px;max-width:72ch}
+.ui .cs .cs-cap{margin-top:9px;font-size:12.5px;color:var(--mute)}.ui .cs .cs-cap b{font:600 11.5px "IBM Plex Mono",monospace;color:var(--sky);margin-right:6px}
+.ui .cs .cs-narrow{max-width:340px;margin-left:auto;margin-right:auto}
+.ui .cs .cs-next{margin-top:8px;border:1px dashed rgba(179,207,229,.3);border-radius:10px;padding:18px 20px}
+.ui .cs .cs-next h5{margin-bottom:4px}
+.ui .cs .cs-next p{margin:0 0 12px;font-size:15px;color:#cfdbe7}
+.ui .cs .cs-road{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ui .cs .cs-road div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px;color:#cfdbe7;background:rgba(10,25,49,.4)}.ui .cs .cs-road span{display:block;font:600 11px "IBM Plex Mono",monospace;color:var(--mute);letter-spacing:.12em;margin-bottom:3px}
+.ui .cs .cs-end{margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ui .cs .cs-end h3{margin:0;font:700 40px/1 "Inter Tight",sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:var(--mist)}
+.ui .wb>.backw+.cs .cs-eye{margin-top:6px}
+@container (max-width:760px){.ui .cs .cs-title{font-size:44px}.ui .cs .cs-hero p{font-size:16px}.ui .cs .cs-meta{grid-template-columns:1fr 1fr}.ui .cs .cs-pi,.ui .cs .cs-feat,.ui .cs .cs-feat.flip,.ui .cs .cs-road{grid-template-columns:1fr}.ui .cs .cs-feat.flip .cs-txt{order:0}.ui .cs .cs-feat{gap:18px}.ui .cs .cs-end h3{font-size:30px}.ui .cs .cs-shot.tall{max-height:420px}}
+@media (max-height:500px){#flat .cs .cs-title{font-size:44px}#flat .cs .cs-hero p{font-size:16px}}
+@container (max-width:420px){.ui .cs .cs-title{font-size:36px}.ui .cs .cs-btns,.ui .cs .cs-btn{width:100%;justify-content:center}}
 .ui .ab2{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:start}
 .ui .ab2-pic{position:sticky;top:0;margin:0}
 .ui .ab2-pic img{display:block;width:100%;height:auto;aspect-ratio:760/1144;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 40px rgba(0,0,0,.35)}
@@ -244,7 +268,7 @@ body.flat #back{opacity:1;pointer-events:auto}
 .ui .np-txt{flex:1;margin:0;padding:16px 20px 24px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:14px/1.55 Consolas,"Cascadia Mono","IBM Plex Mono",monospace;color:#d8e3ef;background:#08152a;user-select:text;cursor:text}
 .ui .np-foot{flex:none;display:flex;gap:22px;justify-content:flex-end;padding:4px 14px;border-top:1px solid rgba(255,255,255,.08);font:12px "Segoe UI",Inter,sans-serif;color:#9aa5b1}
 #flat .np-txt{font-size:12.5px;padding:12px 12px 20px}#flat .np-bar span{display:none}
-#flat .cards{grid-template-columns:1fr 1fr}#flat .ab2{grid-template-columns:1fr;gap:18px}#flat .ab2-pic{position:static}#flat .ab2-pic img{aspect-ratio:4/5;object-position:50% 22%}#flat .ab2 h3{font-size:34px}#flat .ab2-skills{grid-template-columns:1fr;gap:4px}#flat .ab2-skills dd{margin-bottom:8px}#flat .ab2-stats b{font-size:22px}#flat .ab2-stats div{padding-right:8px}#flat .ab2-stats div+div{padding-left:10px}#flat .ph{flex-direction:column;align-items:flex-start}#flat .fview{max-height:52vh}#flat .big{font-size:18px;word-break:break-all}
+#flat .cards{grid-template-columns:1fr 1fr}#flat .ab2{grid-template-columns:1fr;gap:18px}#flat .ab2-pic{position:static}#flat .ab2-pic img{aspect-ratio:4/5;object-position:50% 22%}#flat .ab2 h3{font-size:34px}#flat .ab2-skills{grid-template-columns:1fr;gap:4px}#flat .ab2-skills dd{margin-bottom:8px}#flat .ab2-stats b{font-size:22px}#flat .ab2-stats div{padding-right:8px}#flat .ab2-stats div+div{padding-left:10px}#flat .big{font-size:18px;word-break:break-all}
 #ui{width:1440px;height:810px}
 #flat{position:fixed;inset:0;z-index:15;display:none}
 body.flat #flat{display:block}body.flat #back{z-index:70}
@@ -283,6 +307,7 @@ body.flat #gl,body.flat #css{visibility:hidden}
 <button id="back" aria-label="Close the laptop">← Back</button>
 
 <!-- the live desktop that is mapped onto the laptop screen -->
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="flat" class="ui"></div>
 <div id="uiwrap" style="display:none">
 <div id="ui" class="ui"></div>
@@ -323,50 +348,84 @@ const SV={
 /* ---------- desktop content (carried over from the previous React portfolio) ---------- */
 const ME={name:'Bjorn Tanamal',email:'bjorntanamalgrtr@gmail.com',location:'Valencia City, Bukidnon, Philippines',cv:'Bjorn_Tanamal_CV.pdf',
   social:[['GitHub','https://github.com/Beeejooorn'],['LinkedIn','https://www.linkedin.com/in/bjorn-tanamal/'],['Instagram','https://www.instagram.com/beejoorn.dev_web/']]};
-const S=(k,l)=>({img:'img/projects/'+k+'.webp',label:l});
+/* Every project opens as a case study, drawn by one renderer (csView) from its `cs` data:
+   cs:{type, year?, intro, hero:{src,alt,tall?}?, meta:[[label,value,liveDot?]],
+       problem?, idea?, did?, features:[{title?, text, img:{src,alt,cap,narrow?}?}], next:{text,items:[...]}?}
+   `stack` and `live` stay on the project. Anything missing is skipped. A project's own images go in img/case/<id>/.
+   Projects with `problem` filled in get the "Case study" badge on their card. */
+const P=k=>'img/projects/'+k+'.webp', Q=k=>'img/case/quotely/'+k+'.webp';
 const works=[
- {id:'quotely',t:'Quotely',sub:'Quotation Management App',tag:'Web App',status:'Live',thumb:'quotely',live:'https://quotely-v2.vercel.app/',stack:[],
-  shots:[S('quotely','Dashboard')],
-  /* cs = this project has a case study: it gets the case-study layout instead of the standard project page */
-  cs:{overview:'Quotely is a web application for organizing client quotations in one workspace. It brings quotation creation, reusable services, status tracking, and follow-ups together so the current state of each quote is easier to see.',
-    shotAlt:'Quotely dashboard showing quotation statistics, timeline, follow-ups and upcoming expiry dates',
-    features:[['Build and manage quotations','Create quotations with client details, services, pricing, and terms, then review saved quotes.'],
-      ['Reuse services and packages','Keep frequently used services available when preparing a new quotation.'],
-      ['Follow up with clients','See quotations that need a response and open the related quote from the dashboard.'],
-      ['Track status','View quotations by their current draft, sent, pending, approved, or rejected state.'],
-      ['See what needs attention','Dashboard totals, a quotation timeline, and upcoming expiration dates give an overview of the workspace.']]}},
+ {id:'quotely',t:'Quotely',sub:'Quotation Management App',tag:'Web App',status:'Live',thumb:'quotely',live:'https://quotely-v2.vercel.app/',stack:['React','Vite','Supabase','jsPDF'],
+  cs:{type:'Web app',year:'2026',
+   intro:"A quotation maker for freelancers. I designed and built it solo, and it's live.",
+   hero:{src:Q('hero-dashboard'),alt:'Quotely dashboard with the quote that needs attention, stats, a quotation timeline and client follow-ups'},
+   meta:[['Year','2026'],['Role','Design and build, solo'],['Platform','Web'],['Status','Live, in use',true]],
+   problem:"My freelancer friends sent quotes through chat messages or rebuilt them in Canva for every client. Paid tools cost too much when you're just starting out.",
+   idea:'One place to write a quote, see it exactly as your client will, and download it as a PDF.',
+   did:'All of it: design, frontend and backend.',
+   features:[
+    {title:'See the quote while you write it',text:'The form sits beside the client copy and fills it in as you type, with totals, discounts and add-ons calculated in pesos. When it looks right, download the PDF.',
+     img:{src:Q('fig-1-create-quotation'),alt:'Create a quotation screen: form on the left, live client copy on the right',cap:'The form on the left, the client copy on the right.'}},
+    {title:'Write a service once, use it forever',text:'Save a package with its price and deliverables. On the next quote, pick it and everything fills itself in. No more retyping the same service.',
+     img:{src:Q('fig-2-service-library'),alt:'Service library with five saved packages',cap:'Five reusable packages, ready for any quote.'}},
+    {title:'Which quotes need me?',text:'The dashboard surfaces the quotes waiting on a client first, and every quote wears its status: sent, pending, approved or rejected. Even a first-time user knows what to do next.',
+     img:{src:Q('fig-3-followups'),alt:'Client follow-ups list with sent and pending quotes near their validity date',cap:'Follow-ups, sorted by what expires first.',narrow:true}}],
+   next:{text:"No email sending or custom logos yet. My friends' feedback set the roadmap:",
+    items:['Your own brand on the PDF',"Send quotes straight to a client's Gmail",'Status that updates when a client replies']}}},
  {id:'nova',t:'Nova',sub:'SaaS Workflow Platform',tag:'SaaS Website',status:'Live',thumb:'nova',live:'https://beeejooorn.github.io/Nova/',stack:['HTML','CSS','JavaScript','Figma'],
-  d:'A responsive SaaS-style website designed in Figma and built with modern landing page sections, dashboard-inspired UI, and polished JavaScript interactions.',
-  f:['Hero, dashboard preview, features, pricing, testimonials, CTA areas, navigation, and footer','Mobile menu, scroll animations, button interactions, pricing toggle, FAQ dropdown, carousel, and modal popup','Modern SaaS landing page design with clean visual hierarchy','Responsive delivery across desktop and mobile'],
-  shots:[S('nova','Full page')]},
+  cs:{type:'SaaS website',
+   intro:'A responsive SaaS-style website designed in Figma and built with modern landing page sections, dashboard-inspired UI, and polished JavaScript interactions.',
+   hero:{src:P('nova'),alt:'Nova: full page',tall:true},
+   meta:[['Role','Design and build'],['Platform','Web'],['Status','Live',true]],
+   features:[{text:'Hero, dashboard preview, features, pricing, testimonials, CTA areas, navigation, and footer'},{text:'Mobile menu, scroll animations, button interactions, pricing toggle, FAQ dropdown, carousel, and modal popup'},{text:'Modern SaaS landing page design with clean visual hierarchy'},{text:'Responsive delivery across desktop and mobile'}]}},
  {id:'southlight',t:'Southlight',sub:'Photography & Videography Portfolio',tag:'Webflow Portfolio',status:'Live · Client project',thumb:'southlight',live:'https://southlight-portfolio.webflow.io/',stack:['Figma','Webflow','Webflow CMS'],
-  d:'A paid Webflow portfolio website for a freelance creative professional offering photography, videography, branding, drone shots, image editing, and video editing services.',
-  f:['Figma design direction revised through client feedback','Hero, gallery grid, about, services, package/pricing section, inquiry form, footer, and social links','Webflow CMS setup for portfolio images','Fully responsive Webflow build across desktop, tablet, and mobile'],
-  shots:[S('southlight','Full page')]},
+  cs:{type:'Webflow portfolio',
+   intro:'A paid Webflow portfolio website for a freelance creative professional offering photography, videography, branding, drone shots, image editing, and video editing services.',
+   hero:{src:P('southlight'),alt:'Southlight: full page',tall:true},
+   meta:[['Role','Design and build'],['Platform','Webflow'],['Status','Live, client project',true]],
+   features:[{text:'Figma design direction revised through client feedback'},{text:'Hero, gallery grid, about, services, package/pricing section, inquiry form, footer, and social links'},{text:'Webflow CMS setup for portfolio images'},{text:'Fully responsive Webflow build across desktop, tablet, and mobile'}]}},
  {id:'brew-bond',t:'Brew & Bond',sub:'Cafe Website',tag:'Cafe Website',status:'Live',thumb:'brew-bond',live:'https://beeejooorn.github.io/Brew-Bond-Cafe/',stack:['HTML','CSS','JavaScript','Figma'],
-  d:'A responsive cafe website designed and developed as a realistic brand experience with polished landing page sections.',
-  f:['Hero, promo bar, navigation, brand value cards, customer favorites, product cards, branch CTA, footer, and social links','Mobile navigation, product View More buttons, animations, scroll effects, modal popup, and menu filtering','Warm cafe-focused visual direction','Responsive delivery for desktop and mobile'],
-  shots:[S('brew-bond','Full page')]},
+  cs:{type:'Cafe website',
+   intro:'A responsive cafe website designed and developed as a realistic brand experience with polished landing page sections.',
+   hero:{src:P('brew-bond'),alt:'Brew & Bond: full page',tall:true},
+   meta:[['Role','Design and build'],['Platform','Web'],['Status','Live',true]],
+   features:[{text:'Hero, promo bar, navigation, brand value cards, customer favorites, product cards, branch CTA, footer, and social links'},{text:'Mobile navigation, product View More buttons, animations, scroll effects, modal popup, and menu filtering'},{text:'Warm cafe-focused visual direction'},{text:'Responsive delivery for desktop and mobile'}]}},
  {id:'designspaces',t:'DesignSpaces',sub:'Real Estate Website',tag:'Real Estate Website',status:'Live',thumb:'designspaces',live:'https://beeejooorn.github.io/design-spaces/',stack:['HTML','CSS','JavaScript','Figma'],
-  d:'A responsive real estate website designed and developed to make property browsing feel faster, calmer, and easier to understand.',
-  f:['Property search hero, statistics, featured listings, property cards, process/service section, testimonials, CTA, and footer','Property search and filter functionality','Mobile menu, animations, scroll effects, card interactions, and modal popup behavior','Clean conversion path for inquiries'],
-  shots:[S('designspaces','Full page')]},
+  cs:{type:'Real estate website',
+   intro:'A responsive real estate website designed and developed to make property browsing feel faster, calmer, and easier to understand.',
+   hero:{src:P('designspaces'),alt:'DesignSpaces: full page',tall:true},
+   meta:[['Role','Design and build'],['Platform','Web'],['Status','Live',true]],
+   features:[{text:'Property search hero, statistics, featured listings, property cards, process/service section, testimonials, CTA, and footer'},{text:'Property search and filter functionality'},{text:'Mobile menu, animations, scroll effects, card interactions, and modal popup behavior'},{text:'Clean conversion path for inquiries'}]}},
  {id:'photographer',t:'Photographer Portfolio',sub:'Portfolio Website',tag:'Portfolio Website',status:'Live',thumb:'photographer',live:'https://beeejooorn.github.io/Photographer-portfolio-001/',stack:['HTML','CSS','JavaScript','Figma'],
-  d:'A responsive photographer portfolio designed and developed with a bold hero, image-focused layout, and fast gallery browsing.',
-  f:['Featured project gallery, CTA, social links, footer, and image-focused sections','Mobile navigation, image hover effects, gallery interactions, filtering, and lightbox preview','Animations, scroll effects, and contact button behavior','Minimal structure that lets the photography lead'],
-  shots:[S('photographer','Full page')]},
+  cs:{type:'Portfolio website',
+   intro:'A responsive photographer portfolio designed and developed with a bold hero, image-focused layout, and fast gallery browsing.',
+   hero:{src:P('photographer'),alt:'Photographer Portfolio: full page',tall:true},
+   meta:[['Role','Design and build'],['Platform','Web'],['Status','Live',true]],
+   features:[{text:'Featured project gallery, CTA, social links, footer, and image-focused sections'},{text:'Mobile navigation, image hover effects, gallery interactions, filtering, and lightbox preview'},{text:'Animations, scroll effects, and contact button behavior'},{text:'Minimal structure that lets the photography lead'}]}},
  {id:'studentflow',t:'StudentFlow',sub:'Student Task Management App',tag:'Mobile App',status:'Client project',thumb:'sf-dashboard-dark',stack:['Figma','Kotlin','Jetpack Compose','Room Database','SharedPreferences'],
-  d:'A paid student client mobile app built for task management, local account access, reminders, and study progress tracking in polished light and dark interfaces.',
-  f:['Figma-designed screens developed with Kotlin and Jetpack Compose','Add, view, edit, delete, schedule, complete, and track tasks','Room Database local storage with alarm and notification reminders','Local account creation, login, profile, logout, and dark mode using SharedPreferences'],
-  shots:[S('sf-dashboard-dark','Dashboard (dark)'),S('sf-login-dark','Login (dark)'),S('sf-dashboard-light','Dashboard (light)'),S('sf-login-light','Login (light)'),S('sf-profile','Profile'),S('sf-tasks-completed','Completed tasks'),S('sf-tasks-missing','Missing tasks'),S('sf-tasks-pending','Pending tasks')]},
+  cs:{type:'Mobile app',
+   intro:'A paid student client mobile app built for task management, local account access, reminders, and study progress tracking in polished light and dark interfaces.',
+   hero:{src:P('sf-dashboard-dark'),alt:'StudentFlow: Dashboard (dark)'},
+   meta:[['Role','Design and build'],['Platform','Android'],['Status','Client project']],
+   features:[{text:'Figma-designed screens developed with Kotlin and Jetpack Compose',img:{src:P('sf-dashboard-light'),alt:'StudentFlow: Dashboard (light)',cap:'Dashboard (light)'}},
+    {text:'Add, view, edit, delete, schedule, complete, and track tasks',img:{src:P('sf-tasks-pending'),alt:'StudentFlow: Pending tasks',cap:'Pending tasks'}},
+    {text:'Room Database local storage with alarm and notification reminders'},
+    {text:'Local account creation, login, profile, logout, and dark mode using SharedPreferences',img:{src:P('sf-login-dark'),alt:'StudentFlow: Login (dark)',cap:'Login (dark)'}}]}},
  {id:'sms',t:'Student Management System',sub:'Academic Portal',tag:'Web System',status:'Client project',thumb:'sms-dashboard',stack:['HTML','CSS','PHP','MySQL','XAMPP'],
-  d:'A paid student client web system for admin access, student records, enrollment activity, and academic summaries through a dashboard workspace.',
-  f:['Admin account creation, login access, and protected account workflows','Student add, edit, update, delete, list viewing, and record filtering','Dashboard summaries for courses, year levels, recent entries, and system status','MySQL database connection with XAMPP, CRUD operations, and data handling'],
-  shots:[S('sms-dashboard','Dashboard'),S('sms-login','Admin login'),S('sms-registration','Student registration'),S('sms-enrollment','Enrollment'),S('sms-list','Student records'),S('sms-profile','Admin profile')]},
+  cs:{type:'Web system',
+   intro:'A paid student client web system for admin access, student records, enrollment activity, and academic summaries through a dashboard workspace.',
+   hero:{src:P('sms-dashboard'),alt:'Student Management System: Dashboard'},
+   meta:[['Role','Build'],['Platform','Web'],['Status','Client project']],
+   features:[{text:'Admin account creation, login access, and protected account workflows',img:{src:P('sms-login'),alt:'Student Management System: Admin login',cap:'Admin login'}},
+    {text:'Student add, edit, update, delete, list viewing, and record filtering',img:{src:P('sms-list'),alt:'Student Management System: Student records',cap:'Student records'}},
+    {text:'Dashboard summaries for courses, year levels, recent entries, and system status'},
+    {text:'MySQL database connection with XAMPP, CRUD operations, and data handling'}]}},
  {id:'skin-health',t:'Skin Health',sub:'Beauty Landing Page',tag:'Web Design',status:'Design concept',thumb:'skin-health',stack:['Figma','Webflow'],
-  d:'An early skincare landing page concept in Figma focused on clean product presentation and beauty brand direction.',
-  f:['Hero section layout exploration','Clean visual presentation for product trust','Product-focused styling and beauty brand direction','Prepared as a design concept for future development'],
-  shots:[S('skin-health','Landing page')]}
+  cs:{type:'Web design',
+   intro:'An early skincare landing page concept in Figma focused on clean product presentation and beauty brand direction.',
+   hero:{src:P('skin-health'),alt:'Skin Health: Landing page'},
+   meta:[['Role','Design'],['Platform','Web'],['Status','Design concept']],
+   features:[{text:'Hero section layout exploration'},{text:'Clean visual presentation for product trust'},{text:'Product-focused styling and beauty brand direction'},{text:'Prepared as a design concept for future development'}]}}
 ];
 const experience=[
  ['Freelance Front-End Developer & Web Designer','Remote · Project-based','2024 – Present','Paid client projects end to end: Figma design, builds in Webflow or HTML/CSS/JavaScript, CMS and form setup, revisions and launch. Clients include Southlight (Webflow portfolio), a student management system and the StudentFlow Android app.'],
@@ -498,25 +557,32 @@ Central Mindanao University | Not currently enrolled
   Relevant coursework: Web development, database systems, mobile
   development, UI design, systems analysis, networking, Python.
 `;
-const card=w=>`<button class="card${w.cs?' has-cs':''}" data-proj="${w.id}">${w.cs?'<span class="csb">Case study</span>':''}<img class="thumb" src="img/thumbs/${w.thumb}.webp" alt="" loading="lazy"><div class="t"><span class="tag">${w.tag} · ${w.status}</span><h4>${w.t}</h4><p>${w.sub}</p></div></button>`;
-const csView=w=>`<button class="backw" data-allworks>‹ All projects</button>
+const card=w=>{const full=!!w.cs.problem;return `<button class="card${full?' has-cs':''}" data-proj="${w.id}">${full?'<span class="csb">Case study</span>':''}<img class="thumb" src="img/thumbs/${w.thumb}.webp" alt="" loading="lazy"><div class="t"><span class="tag">${w.tag} · ${w.status}</span><h4>${w.t}</h4><p>${w.sub}</p></div></button>`};
+/* the one case-study renderer every Works project uses (design: Quotely case study, Dec 2026) */
+const n2=i=>String(i).padStart(2,'0');
+const csShot=im=>`<div class="cs-shot${im.tall?' tall':''}"><img src="${im.src}" alt="${esc(im.alt)}" loading="lazy" decoding="async"></div>`;
+const csLive=w=>w.live?`<div class="cs-btns"><a class="cs-btn" href="${w.live}" ${ext}>Visit live site ↗</a></div>`:'';
+const csView=w=>{const c=w.cs;
+ const cards=[['The problem',c.problem],['The idea',c.idea]].filter(x=>x[1]);
+ const f=c.features||[];
+ return `<button class="backw" data-allworks>‹ All projects</button>
  <article class="cs">
-  <p class="cs-eye">Case study <span>/</span> ${w.tag}</p>
+  <p class="cs-eye">Case study${[c.type,c.year].filter(Boolean).map(x=>`<span>·</span>${x}`).join('')}</p>
   <h2 class="cs-title">${w.t}</h2>
-  <div class="cs-hero"><p>${w.sub}</p>${w.live?`<a class="btn" href="${w.live}" ${ext}>Visit live project ↗</a>`:''}</div>
-  <figure class="cs-shot"><img src="${w.shots[0].img}" alt="${w.cs.shotAlt||w.t}"></figure>
-  <section class="cs-sec"><h5>Project overview</h5><p>${w.cs.overview}</p></section>
-  <section class="cs-sec"><h5>Key features</h5><ol class="cs-feat">${w.cs.features.map(([t,d],i)=>`<li><span>${String(i+1).padStart(2,'0')}</span><div><h4>${t}</h4><p>${d}</p></div></li>`).join('')}</ol></section>
-  ${w.stack.length?`<section class="cs-sec"><h5>Built with</h5><ul class="chips">${w.stack.map(s=>`<li>${s}</li>`).join('')}</ul></section>`:''}
-  <div class="cs-end"><h3>Explore ${w.t}.</h3><div class="row">${w.live?`<a class="btn" href="${w.live}" ${ext}>Visit live project ↗</a>`:''}<button class="btn ghost" data-allworks>Back to Works</button></div></div>
- </article>`;
-const projView=w=>w.cs?csView(w):`<button class="backw" data-allworks>‹ All projects</button>
- <div class="ph"><div><span class="tag">${w.tag} · ${w.status}</span><h3>${w.t}</h3><p class="sub">${w.sub}</p></div>
-  ${w.live?`<a class="btn" href="${w.live}" ${ext}>Visit live site ↗</a>`:''}</div>
- <div class="gal"><div class="frame"><div class="fbar"><i></i><i></i><i></i><span>${w.live?w.live.replace(/^https?:\/\//,''):w.t}</span></div><div class="fview"><img data-main src="${w.shots[0].img}" alt="${w.t}: ${w.shots[0].label}"></div></div>
-  ${w.shots.length>1?`<div class="strip">${w.shots.map((s,i)=>`<button data-shot="${s.img}" class="${i?'':'on'}" title="${s.label}"><img src="${s.img}" alt="${s.label}" loading="lazy"></button>`).join('')}</div>`:''}</div>
- <p>${w.d}</p><ul class="feat">${w.f.map(x=>`<li>${x}</li>`).join('')}</ul>
- ${w.stack.length?`<ul class="chips">${w.stack.map(s=>`<li>${s}</li>`).join('')}</ul>`:''}`;
+  <div class="cs-hero${c.hero?'':' solo'}">${c.intro?`<p>${c.intro}</p>`:''}${csLive(w)}</div>
+  ${c.hero?csShot(c.hero):''}
+  ${c.meta&&c.meta.length?`<div class="cs-meta" style="--n:${c.meta.length}">${c.meta.map(([k,v,dot])=>`<div><div class="cs-k">${k}</div><div class="cs-v">${dot?'<span class="cs-dot"></span>':''}${v}</div></div>`).join('')}</div>`:''}
+  ${cards.length?`<div class="cs-pi${cards.length<2?' one':''}">${cards.map(([h,t])=>`<div class="cs-card"><h5>${h}</h5><p>${t}</p></div>`).join('')}</div>`:''}
+  ${c.did||w.stack.length?`<div class="cs-did"><p><b>${c.did?'What I did':'Built with'}</b>${c.did||''}</p>${w.stack.length?`<ul class="cs-chips">${w.stack.map(s=>`<li>${s}</li>`).join('')}</ul>`:''}</div>`:''}
+  ${f.length?`<div class="cs-sh"><h4>Key features</h4><span>${n2(f.length)}</span></div>
+  ${f.map((x,i)=>`<div class="cs-feat${x.img?(i%2?' flip':''):' solo'}">
+   <div class="cs-txt"><div class="cs-num">${n2(i+1)}</div>${x.title?`<h3>${x.title}</h3>`:''}<p>${x.text}</p></div>
+   ${x.img?`<figure${x.img.narrow?' class="cs-narrow"':''}>${csShot(x.img)}<figcaption class="cs-cap"><b>FIG. ${i+1}</b>${x.img.cap||''}</figcaption></figure>`:''}
+  </div>`).join('')}`:''}
+  ${c.next?`<div class="cs-next"><h5>What I left out, and what's next</h5><p>${c.next.text}</p>${c.next.items&&c.next.items.length?`<div class="cs-road">${c.next.items.slice(0,3).map(t=>`<div><span>NEXT</span>${t}</div>`).join('')}</div>`:''}</div>`:''}
+  <div class="cs-end"><h3>Explore ${w.t}.</h3>${csLive(w)}</div>
+ </article>`};
+const projView=csView;
 const worksGrid=`<h3>Selected work</h3><p>Websites, web apps and client projects I've designed and built. Click a project to see more.</p><div class="cards">${works.map(card).join('')}</div>`;
 const apps=[
  {id:'works',name:'Works',body:worksGrid},
@@ -571,7 +637,11 @@ function buildUI(root){
     max:w.classList.contains('max'),z:+w.style.zIndex||0,proj:w.dataset.shown||'',scroll:scroller(w).scrollTop}));
   root._restore=list=>{list.sort((a,b)=>a.z-b.z).forEach(s=>{const w=W(s.id);if(!w)return;const wb=w.querySelector('.wb');
     if(s.proj)showProj(wb,s.proj);w.dataset.run='1';w.style.zIndex=++z;w.classList.toggle('max',s.max);w.classList.toggle('open',s.open);
-    const sc=scroller(w);sc.scrollTop=s.scroll;setTimeout(()=>{sc.scrollTop=s.scroll},120)});sync()};
+    /* the scroll can only be set once the window is visible (#flat shows after the fly-in) and its
+       case-study images, which have no reserved height, have loaded; keep trying until both are true */
+    const sc=scroller(w),t0=Date.now(),imgs=[...sc.querySelectorAll('img')];
+    if(s.scroll){imgs.forEach(im=>im.loading='eager');
+      const go=()=>{if(Date.now()-t0>8000)return;if(sc.clientHeight){sc.scrollTop=s.scroll;if(Math.abs(sc.scrollTop-s.scroll)<=2&&imgs.every(im=>im.complete))return}setTimeout(go,150)};go()}});sync()};
   root.addEventListener('dblclick',e=>{const d=e.target.closest('[data-dico]');if(d){sel(null);open(d.dataset.dico)}});
   root.addEventListener('click',e=>{
     const d=e.target.closest('[data-dico]');if(d){start(false);sel(d.dataset.dico);if(isFlat||touch){sel(null);open(d.dataset.dico)}return}
@@ -581,7 +651,6 @@ function buildUI(root){
       if(w.classList.contains('open')&&t.classList.contains('act')){w.classList.remove('open');sync()}else open(t.dataset.task);return}
     const pj=e.target.closest('[data-proj]');if(pj){showProj(pj.closest('.wb'),pj.dataset.proj);return}
     if(e.target.closest('[data-allworks]')){const wb=e.target.closest('.wb');wb.innerHTML=worksGrid;wb.scrollTop=0;delete wb.closest('.win').dataset.shown;crumbTo(wb,'<em>Bjorn</em> › <em>Desktop</em> › Works');return}
-    const sh=e.target.closest('[data-shot]');if(sh){const g=sh.closest('.gal');g.querySelector('[data-main]').src=sh.dataset.shot;g.querySelector('[data-main]').alt=sh.title;g.querySelectorAll('[data-shot]').forEach(b=>b.classList.toggle('on',b===sh));g.querySelector('.fview').scrollTop=0;return}
     const w=e.target.closest('.win');
     if(w){if(e.target.closest('[data-close]')){w.classList.remove('open','max');w.dataset.run='';sync();return}
       if(e.target.closest('[data-min]')){w.classList.remove('open');sync();return}
@@ -845,6 +914,15 @@ addEventListener('pointerdown',e=>{if((e.pointerType==='touch')!==touch&&e.point
 document.addEventListener('mouseleave',e=>{if(state==='screen'&&!tw&&!settling()&&e.clientY<innerHeight-8)goTo('desk',1.1)});
 /* opening a project's live site (or any link that opens a new tab) from the laptop: remember the desktop,
    so that even if the browser reloads this tab, the visitor comes back to the same windows and project */
+/* email links: mailto does nothing on computers with no mail app set up, so also copy the address and say so */
+let toastT=0;
+function toast(html){const t=document.getElementById('toast');t.innerHTML=html;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4200)}
+function copyText(txt){if(navigator.clipboard&&isSecureContext)return navigator.clipboard.writeText(txt);
+  return new Promise((ok,no)=>{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy')?ok():no()}catch(e){no(e)}ta.remove()})}
+document.addEventListener('click',e=>{const a=e.target.closest('.ui a[href^="mailto:"]');if(!a)return;
+  const addr=decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+  copyText(addr).then(()=>toast(`Email copied: <b>${addr}</b><br>Paste it into Gmail or any mail app.`),()=>toast(`Email me at <b>${addr}</b>`))});
 const RET='bt-return';
 document.addEventListener('click',e=>{const a=e.target.closest('.ui a[target=_blank]');if(!a)return;goneAway();
   const root=a.closest('.ui');try{sessionStorage.setItem(RET,JSON.stringify({t:Date.now(),wins:root._snap()}))}catch(_){}},true);

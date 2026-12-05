@@ -74,9 +74,13 @@ Special nodes in the GLB:
 
 All content is in `index.html`, near `/* ---------- desktop content`. It was carried over from the previous React portfolio's `src/data/portfolio.js`.
 - `ME`: name, email, location, CV path, and social links (GitHub, LinkedIn, Instagram).
-- `works`: 9 projects. Each has `id`, title `t`, subtitle `sub`, `tag`, `status`, `thumb`, optional `live` URL, `stack`, description `d`, features `f` and screenshots `shots`.
-  - Clicking a card opens a project page inside the Works window. The page shows a browser-frame screenshot viewer, a screenshot strip when a project has several, the features, the stack, and a "Visit live site" button.
-  - Projects with a case study (currently Quotely) have a `cs` object instead of `d`/`f`: `overview` (text), `shotAlt`, and `features` as `[title, description]` pairs. Their card gets a light-blue "Case study" badge, and they open a different, editorial layout (`csView`): a big title hero with "Visit live project ↗", the full screenshot, "Project overview", numbered "Key features", optional "Built with" (from `stack`), and an "Explore {name}." closing with a live link and "Back to Works". To give another project a case study, add a `cs` object to it.
+  - Every email link (`mailto:`) also copies the address and shows a short "Email copied" notice (`#toast`), because `mailto:` silently does nothing on computers with no mail app set up.
+- `works`: 9 projects. Each has `id`, title `t`, subtitle `sub`, `tag`, `status`, `thumb` (card image), optional `live` URL, `stack`, and a `cs` object.
+  - Every project opens as a case study inside the Works window, drawn by one shared renderer, `csView` (the design Bjorn approved in Dec 2026, modeled on the Quotely case study). Top to bottom: "‹ All projects", eyebrow `CASE STUDY · type · year`, big uppercase title, intro plus "Visit live site ↗" (only with `live`; never a "View code" button), hero screenshot, detail cards (`meta`), The problem / The idea cards, a "What I did" row with stack chips ("Built with" when there's no `did`), KEY FEATURES as zig-zag rows (text and a `FIG. N` captioned screenshot, alternating sides; full width when a feature has no image), a dashed "What I left out, and what's next" card with up to 3 `NEXT` tiles, and "Explore {name}." with the live link. Bjorn removed the "Next project" / "Email me" cards at the end; don't add them back.
+  - `cs` shape: `{type, year?, intro, hero:{src, alt, tall?}?, meta:[[label, value, liveDot?]], problem?, idea?, did?, features:[{title?, text, img:{src, alt, cap, narrow?}?}], next:{text, items:[...]}?}`. Anything missing is skipped. `tall` makes a full-page screenshot scroll inside a capped frame; `narrow` centers a portrait image at about 340 px.
+  - Only Quotely has the full content so far. The others carry their old description, features, stack and screenshots, and their problem / idea / what I did / what's next sections stay hidden until Bjorn writes them. A card gets the light-blue "Case study" badge once its project has `problem` filled in.
+  - New case-study images go in `img/case/<project-id>/`. Older screenshots stay in `img/projects/`.
+  - Layout switches to one column with a container query on `.cs` (760 px), so it works the same in a normal, maximized or phone (`#flat`) window.
 - `experience` and `skills`: work history and grouped skills shown in About me. Both match the CV; keep them in sync when the CV changes.
   - About me is a two-column layout: Bjorn's full-length photo (`img/profile-full.webp`) in a sticky left column with name, role and an "Open to full-time remote work" badge; on the right, intro, a three-number stats row, skills, experience, education and buttons. On phones it stacks, photo first.
 - `apps`: the four desktop items: Works, About me, Contact, and `Bjorn_Tanamal_CV.txt`, a Notepad-style window showing the CV as text (`CV_TXT`) with a "Download CV (PDF)" button.
@@ -84,6 +88,7 @@ All content is in `index.html`, near `/* ---------- desktop content`. It was car
 
 Assets:
 - `img/projects/<key>.webp`: full screenshots, max 1200px wide.
+- `img/case/<project-id>/`: case-study hero and feature images (Quotely's are up to 1600px wide).
 - `img/thumbs/<key>.webp`: 720×450 card thumbnails.
 - `img/profile.jpg`: round photo used in the Start menu.
 - `img/profile-full.webp`: full-length photo in About me (760 px wide).
